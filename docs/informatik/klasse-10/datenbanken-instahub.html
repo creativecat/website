@@ -17,7 +17,7 @@
             --border-color: rgba(255,255,255,0.22);
         }
         * { font-variant-ligatures: none; }
-        .slide p, .slide li, .column-item p, .feature-card p, .faq-answer p, .stat-label, .hint { color: #fff; }
+        .slide p, .slide li, .column-item p, .feature-card p, .stat-label, .hint { color: #fff; }
         .hint { font-size: 0.92rem; opacity: .92; }
 
         /* === Sidebar === */
@@ -47,23 +47,12 @@
         .db-table td { padding: 8px 14px; color: #eef; border-bottom: 1px solid rgba(255,255,255,.08); font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
         .db-table tr:nth-child(even) td { background: rgba(255,255,255,.03); }
 
-        /* === Mini-Tabellen (Kardinalitäten) === */
-        .mini-tables { display: flex; gap: 16px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
-        .mini-card { flex: 0 1 auto; }
-        .mini-card .cap { text-align: center; font-size: .8rem; font-weight: 600; color: #ffd93d; margin-bottom: 4px; }
-        table.mini { border-collapse: collapse; font-size: .74rem; background: rgba(255,255,255,.05); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; }
-        table.mini th { background: linear-gradient(135deg, #7c6cf0, #4f8cff); color: #fff; padding: 5px 11px; text-align: left; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
-        table.mini td { padding: 4px 11px; color: #eef; border-bottom: 1px solid rgba(255,255,255,.08); font-family: 'JetBrains Mono', monospace; }
-        table.mini tr:nth-child(even) td { background: rgba(255,255,255,.03); }
-        td.fk, th.fk { color: #9ff3ff; font-weight: 700; }
-        .merge-arrow { font-size: 1.5rem; color: #ffd93d; align-self: center; }
-
         /* === Chips / Callouts === */
         .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
         .chip { background: rgba(255,255,255,.08); border: 1px solid var(--border-color); border-radius: 999px; padding: 7px 16px; font-size: .84rem; color: #fff; }
         .chip b { color: #ffd93d; }
         .chip code { font-family: 'JetBrains Mono', monospace; color: #9ff3ff; }
-        .callout { background: linear-gradient(135deg, rgba(124,108,240,.22), rgba(79,140,255,.14)); border: 1px solid rgba(124,108,240,.5); border-radius: 14px; padding: 14px 20px; margin: 12px 0; color: #fff; font-size: .9rem; }
+        .callout { background: linear-gradient(135deg, rgba(124,108,240,.22), rgba(79,140,255,.14)); border: 1px solid rgba(124,108,240,.5); border-radius: 14px; padding: 15px 20px; margin: 16px 0; color: #fff; font-size: .92rem; }
         .callout i { color: #ffd93d; margin-right: 8px; }
 
         /* === Zwei-Spalten-Grid === */
@@ -95,17 +84,9 @@
         .role-mini h3 { font-size: 1.0rem; margin: 0 0 3px; }
         .role-mini p { font-size: .82rem; margin: 0; color: #fff; }
 
-        /* === Regel-Karten === */
-        .rule-card { background: rgba(255,255,255,.06); border: 1px solid var(--border-color); border-left: 5px solid #7c6cf0; border-radius: 12px; padding: 13px 18px; margin-bottom: 12px; text-align: left; }
-        .rule-card h3 { font-size: 1.02rem; margin: 0 0 5px; color: #fff; }
-        .rule-card h3 .kz { color: #ffd93d; font-family: 'JetBrains Mono', monospace; }
-        .rule-card p { font-size: .87rem; margin: 0; color: #fff; }
-        .rule-card.nm { border-left-color: #ff9f6b; }
-
         .check-list { list-style: none; padding: 0; text-align: left; margin: 18px auto 0; max-width: 720px; }
         .check-list li { padding: 9px 0; font-size: 1.02rem; color: #fff; }
         .check-list li i { color: #28c840; margin-right: 12px; }
-        .shift-up { margin-top: -24px !important; }
     </style>
 </head>
 <body>
@@ -116,17 +97,12 @@
         <a data-slide="1"><span class="n">2</span>Mitgebracht &amp; neu</a>
         <a data-slide="2"><span class="n">3</span>Eigener Hub &amp; Rollen</a>
         <a data-slide="3"><span class="n">4</span>Datenmodell</a>
-        <a data-slide="4"><span class="n">5</span>1:1-Beziehung</a>
-        <a data-slide="5"><span class="n">6</span>1:n-Beziehung</a>
-        <a data-slide="6"><span class="n">7</span>n:m-Beziehung</a>
-        <a data-slide="7"><span class="n">8</span>CREATE TABLE</a>
-        <a data-slide="8"><span class="n">9</span>SELECT &amp; Co.</a>
-        <a data-slide="9"><span class="n">10</span>WHERE</a>
-        <a data-slide="10"><span class="n">11</span>Aggregatfunktionen</a>
-        <a data-slide="11"><span class="n">12</span>GROUP BY / HAVING</a>
-        <a data-slide="12"><span class="n">13</span>JOINs</a>
-        <a data-slide="13"><span class="n">14</span>Tracking &amp; Werbung</a>
-        <a data-slide="14"><span class="n">15</span>Jetzt bist du dran</a>
+        <a data-slide="4"><span class="n">5</span>CREATE TABLE</a>
+        <a data-slide="5"><span class="n">6</span>SELECT &amp; Co.</a>
+        <a data-slide="6"><span class="n">7</span>WHERE</a>
+        <a data-slide="7"><span class="n">8</span>Aggregatfunktionen</a>
+        <a data-slide="8"><span class="n">9</span>GROUP BY / HAVING</a>
+        <a data-slide="9"><span class="n">10</span>Jetzt bist du dran</a>
     </nav>
 
     <div class="presentation-container">
@@ -135,7 +111,7 @@
         <section class="slide active gradient-slide">
             <div class="slide-content">
                 <h1 class="gradient-text animated">Datenbanken mit InstaHub</h1>
-                <p class="subtitle animated">Wiederholung aus der 9. Klasse · Datenmodellierung &amp; SQL · Level 2</p>
+                <p class="subtitle animated">Wiederholung aus der 9. Klasse · SELECT bis GROUP BY</p>
                 <p class="author animated">Matthias Glienke · Informatik 10</p>
                 <div class="date animated">Dezember 2026</div>
                 <div class="decorative-shapes">
@@ -150,7 +126,7 @@
         <section class="slide">
             <div class="slide-content">
                 <h2 class="gradient-text animated"><i class="fas fa-rotate-left"></i> Was ihr mitbringt – und was dazukommt</h2>
-                <p class="hint animated" style="margin-top: -4px;">Heute frischen wir die Grundlagen aus der <b>9. Klasse</b> auf und legt eure eigenen Hubs an. Die komplette Einheit kommt in den nächsten Stunden.</p>
+                <p class="hint animated" style="margin-top: -4px;">Heute frischen wir die Grundlagen aus der <b>9. Klasse</b> auf und legt eure eigenen Hubs an. Was in <b>Gold</b> steht, kommt in den nächsten Wochen neu dazu.</p>
                 <div class="four-column-grid">
                     <div class="column-item animated">
                         <div class="badge badge-9">9. Klasse</div>
@@ -165,16 +141,16 @@
                         <p>SELECT, WHERE, ORDER BY, DISTINCT und LIMIT habt ihr schon benutzt</p>
                     </div>
                     <div class="column-item animated">
-                        <div class="badge badge-mix">Vertiefung</div>
+                        <div class="badge badge-9">9. Klasse</div>
                         <div class="column-icon"><i class="fas fa-chart-simple"></i></div>
                         <h3>Auswerten</h3>
-                        <p>Aggregatfunktionen mit GROUP BY und HAVING festigen wir in diesem Halbjahr</p>
+                        <p>Aggregatfunktionen mit GROUP BY und HAVING habt ihr eingesetzt</p>
                     </div>
                     <div class="column-item animated">
                         <div class="badge badge-10">NEU in der 10. Klasse</div>
                         <div class="column-icon"><i class="fas fa-link"></i></div>
                         <h3>Verknüpfen</h3>
-                        <p>Fremdschlüssel und JOINs über mehrere Tabellen – dazu Redundanz und Anomalien</p>
+                        <p>Kardinalitäten vertiefen, Fremdschlüssel und JOINs über mehrere Tabellen – dazu Redundanz und Anomalien</p>
                     </div>
                 </div>
             </div>
@@ -285,197 +261,15 @@
                         <text x="780" y="320" class="uml-head" font-size="18" text-anchor="middle">tags</text>
                         <text x="686" y="348" class="uml-attr" font-size="13" text-decoration="underline">id</text>
                         <text x="686" y="368" class="uml-attr" font-size="13">photo_id (FK), name</text>
-                        <!-- Hinweis follows -->
-                        <text x="570" y="420" class="uml-attr" font-size="14" text-anchor="middle" fill="#c9d0f5">Dazu n:m: follows (follower_id, following_id) – Nutzer folgen Nutzern. Mehr dazu gleich!</text>
+                        <!-- Hinweis -->
+                        <text x="570" y="420" class="uml-attr" font-size="14" text-anchor="middle" fill="#c9d0f5">Unterstrichen = Primärschlüssel · (FK) = Fremdschlüssel, zeigt auf die id einer anderen Tabelle</text>
                     </svg>
                 </div>
                 <p class="hint animated" style="margin-top: 2px;">Standardtrick: <b style="color:#ffd93d;">Bilde Sätze!</b> „Ein Nutzer <b>lädt</b> (mehrere) Fotos hoch. Ein Foto gehört zu genau einem Nutzer."</p>
             </div>
         </section>
 
-        <!-- FOLIE 5: 1:1-Beziehung -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-diagram-project"></i> Kardinalitäten (1): Die 1:1-Beziehung</h2>
-                <div class="uml-wrap animated" style="max-width: 720px; margin: 0 auto;">
-                    <svg viewBox="0 0 640 120" width="100%" font-family="Poppins, sans-serif">
-                        <rect x="30" y="20" width="200" height="80" class="uml-box"/>
-                        <text x="130" y="48" class="uml-head" font-size="18" text-anchor="middle">users</text>
-                        <text x="46" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
-                        <text x="46" y="92" class="uml-attr" font-size="13">username, name …</text>
-                        <rect x="410" y="20" width="200" height="80" class="uml-box"/>
-                        <text x="510" y="48" class="uml-head" font-size="18" text-anchor="middle">sessions</text>
-                        <text x="426" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
-                        <text x="426" y="92" class="uml-attr" font-size="13">ip_address, last_activity</text>
-                        <line x1="230" y1="60" x2="410" y2="60" class="uml-line"/>
-                        <text x="244" y="52" class="uml-kz" font-size="16">1</text>
-                        <text x="392" y="52" class="uml-kz" font-size="16">1</text>
-                        <text x="258" y="80" class="uml-verb" font-size="15">hat &gt;</text>
-                    </svg>
-                </div>
-                <p class="hint animated" style="text-align:center;">Bilde Sätze: „Ein Nutzer hat genau <b style="color:#ffd93d;">eine</b> Session. Eine Session gehört zu genau <b style="color:#ffd93d;">einem</b> Nutzer."</p>
-                <div class="mini-tables frag" data-g="1">
-                    <div class="mini-card">
-                        <div class="cap">users</div>
-                        <table class="mini">
-                            <tr><th>id</th><th>username</th></tr>
-                            <tr><td>7</td><td>samina369</td></tr>
-                            <tr><td>42</td><td>leon34</td></tr>
-                        </table>
-                    </div>
-                    <div class="merge-arrow">⟷</div>
-                    <div class="mini-card">
-                        <div class="cap">hat (Beziehungstabelle)</div>
-                        <table class="mini">
-                            <tr><th class="fk">user_id</th><th class="fk">session_id</th></tr>
-                            <tr><td>7</td><td>101</td></tr>
-                            <tr><td>42</td><td>102</td></tr>
-                        </table>
-                    </div>
-                    <div class="merge-arrow">⟷</div>
-                    <div class="mini-card">
-                        <div class="cap">sessions</div>
-                        <table class="mini">
-                            <tr><th>id</th><th>ip_address</th></tr>
-                            <tr><td>101</td><td>10.0.4.19</td></tr>
-                            <tr><td>102</td><td>10.0.9.2</td></tr>
-                        </table>
-                    </div>
-                </div>
-                <div class="frag" data-g="2">
-                    <div class="callout"><i class="fas fa-lightbulb"></i>Die Beziehungstabelle kann mit <b>einer der beiden</b> Objekttabellen <b>verschmolzen</b> werden: In einer „1-Seite" taucht dann der Primärschlüssel der anderen „1-Seite" als <b>Fremdschlüssel</b> auf. <b>Achtung:</b> Leere Felder (NULL-Werte) können auftreten – nach Möglichkeit <b>vermeiden</b>!</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOLIE 6: 1:n-Beziehung -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-diagram-project"></i> Kardinalitäten (2): Die 1:n-Beziehung</h2>
-                <div class="uml-wrap animated" style="max-width: 720px; margin: 0 auto;">
-                    <svg viewBox="0 0 640 120" width="100%" font-family="Poppins, sans-serif">
-                        <rect x="30" y="20" width="200" height="80" class="uml-box"/>
-                        <text x="130" y="48" class="uml-head" font-size="18" text-anchor="middle">users</text>
-                        <text x="46" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
-                        <text x="46" y="92" class="uml-attr" font-size="13">username, name …</text>
-                        <rect x="410" y="20" width="200" height="80" class="uml-box"/>
-                        <text x="510" y="48" class="uml-head" font-size="18" text-anchor="middle">photos</text>
-                        <text x="426" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
-                        <text x="426" y="92" class="uml-attr" font-size="13">description, url …</text>
-                        <line x1="230" y1="60" x2="410" y2="60" class="uml-line"/>
-                        <text x="244" y="52" class="uml-kz" font-size="16">1</text>
-                        <text x="392" y="52" class="uml-kz" font-size="16">n</text>
-                        <text x="258" y="80" class="uml-verb" font-size="15">lädt hoch &gt;</text>
-                    </svg>
-                </div>
-                <p class="hint animated" style="text-align:center;">Bilde Sätze: „Ein Nutzer lädt (mehrere) <b style="color:#ffd93d;">n</b> Fotos hoch. Ein Foto gehört zu genau <b style="color:#ffd93d;">einem</b> Nutzer."</p>
-                <div class="mini-tables frag" data-g="1">
-                    <div class="mini-card">
-                        <div class="cap">users (1-Seite)</div>
-                        <table class="mini">
-                            <tr><th>id</th><th>username</th></tr>
-                            <tr><td>7</td><td>samina369</td></tr>
-                            <tr><td>42</td><td>leon34</td></tr>
-                        </table>
-                    </div>
-                    <div class="merge-arrow">⟷</div>
-                    <div class="mini-card">
-                        <div class="cap">lädt_hoch (Beziehungstabelle)</div>
-                        <table class="mini">
-                            <tr><th class="fk">user_id</th><th class="fk">photo_id</th></tr>
-                            <tr><td>7</td><td>1201</td></tr>
-                            <tr><td>7</td><td>1205</td></tr>
-                            <tr><td>42</td><td>1342</td></tr>
-                        </table>
-                    </div>
-                    <div class="merge-arrow">⟷</div>
-                    <div class="mini-card">
-                        <div class="cap">photos (n-Seite)</div>
-                        <table class="mini">
-                            <tr><th>id</th><th>description</th></tr>
-                            <tr><td>1201</td><td>#sonne</td></tr>
-                            <tr><td>1205</td><td>#strand</td></tr>
-                            <tr><td>1342</td><td>#katzen</td></tr>
-                        </table>
-                    </div>
-                </div>
-                <div class="frag" data-g="2">
-                    <div class="mini-tables" style="justify-content: center;">
-                        <div class="merge-arrow">⟶</div>
-                        <div class="mini-card">
-                            <div class="cap">photos – mit der n-Seite verschmolzen</div>
-                            <table class="mini">
-                                <tr><th>id</th><th class="fk">user_id</th><th>description</th></tr>
-                                <tr><td>1201</td><td class="fk">7</td><td>#sonne</td></tr>
-                                <tr><td>1205</td><td class="fk">7</td><td>#strand</td></tr>
-                                <tr><td>1342</td><td class="fk">42</td><td>#katzen</td></tr>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="callout"><i class="fas fa-lightbulb"></i>Die Beziehungstabelle wird mit der <b>n-Seite</b> verschmolzen. In der n-Tabelle taucht dann der Primärschlüssel der „1-Seite" als <b>Fremdschlüssel</b> auf – hier: <code>photos.user_id</code> verweist auf <code>users.id</code>.</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOLIE 7: n:m-Beziehung -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-diagram-project"></i> Kardinalitäten (3): Die n:m-Beziehung</h2>
-                <div class="uml-wrap animated" style="max-width: 720px; margin: 0 auto;">
-                    <svg viewBox="0 0 640 120" width="100%" font-family="Poppins, sans-serif">
-                        <rect x="30" y="20" width="200" height="80" class="uml-box"/>
-                        <text x="130" y="48" class="uml-head" font-size="18" text-anchor="middle">users</text>
-                        <text x="46" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
-                        <text x="46" y="92" class="uml-attr" font-size="13">username, name …</text>
-                        <rect x="410" y="20" width="200" height="80" class="uml-box"/>
-                        <text x="510" y="48" class="uml-head" font-size="18" text-anchor="middle">photos</text>
-                        <text x="426" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
-                        <text x="426" y="92" class="uml-attr" font-size="13">description, url …</text>
-                        <line x1="230" y1="60" x2="410" y2="60" class="uml-line"/>
-                        <text x="244" y="52" class="uml-kz" font-size="16">n</text>
-                        <text x="392" y="52" class="uml-kz" font-size="16">m</text>
-                        <text x="258" y="80" class="uml-verb" font-size="15">liked &gt;</text>
-                    </svg>
-                </div>
-                <p class="hint animated" style="text-align:center;">Bilde Sätze: „Ein Nutzer liked (mehrere) <b style="color:#ffd93d;">m</b> Fotos. Ein Foto wird von (mehreren) <b style="color:#ffd93d;">n</b> Nutzern geliked."</p>
-                <div class="mini-tables frag" data-g="1">
-                    <div class="mini-card">
-                        <div class="cap">users</div>
-                        <table class="mini">
-                            <tr><th>id</th><th>username</th></tr>
-                            <tr><td>7</td><td>samina369</td></tr>
-                            <tr><td>42</td><td>leon34</td></tr>
-                            <tr><td>88</td><td>maja217</td></tr>
-                        </table>
-                    </div>
-                    <div class="merge-arrow">⟷</div>
-                    <div class="mini-card">
-                        <div class="cap">likes – bleibt eigene Tabelle!</div>
-                        <table class="mini">
-                            <tr><th class="fk">user_id</th><th class="fk">photo_id</th></tr>
-                            <tr><td>7</td><td>1201</td></tr>
-                            <tr><td>7</td><td>1342</td></tr>
-                            <tr><td>42</td><td>1201</td></tr>
-                            <tr><td>88</td><td>1342</td></tr>
-                        </table>
-                    </div>
-                    <div class="merge-arrow">⟷</div>
-                    <div class="mini-card">
-                        <div class="cap">photos</div>
-                        <table class="mini">
-                            <tr><th>id</th><th>description</th></tr>
-                            <tr><td>1201</td><td>#sonne</td></tr>
-                            <tr><td>1342</td><td>#katzen</td></tr>
-                        </table>
-                    </div>
-                </div>
-                <div class="frag" data-g="2">
-                    <div class="callout"><i class="fas fa-ban"></i>Bei n:m-Beziehungen ist <b>Verschmelzen nicht möglich</b>! Die Beziehungstabelle bleibt <b>eigene Tabelle</b> – ihr Primärschlüssel setzt sich aus <b>beiden Fremdschlüsseln</b> zusammen. Genauso funktionieren <code>follows</code> (Nutzer folgen Nutzern) und <code>tags</code> als Foto-Schlagworte.</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOLIE 8: CREATE TABLE -->
+        <!-- FOLIE 5: CREATE TABLE -->
         <section class="slide">
             <div class="slide-content">
                 <h2 class="gradient-text animated"><i class="fas fa-table-columns"></i> Tabellen anlegen: CREATE TABLE</h2>
@@ -496,34 +290,34 @@
                     <div class="chip-row">
                         <div class="chip"><b>AUTO_INCREMENT</b> – die id wird automatisch fortlaufend vergeben</div>
                         <div class="chip"><b>PRIMARY KEY (id)</b> – eindeutiger Schlüssel je Datensatz</div>
-                        <div class="chip"><b>FOREIGN KEY (user_id)</b> – zeigt auf users.id (1:n!)</div>
+                        <div class="chip"><b>FOREIGN KEY (user_id)</b> – zeigt auf users.id</div>
                         <div class="chip"><b>ON DELETE CASCADE</b> – wird der User gelöscht, verschwinden auch seine Fotos</div>
                     </div>
                 </div>
                 <div class="frag" data-g="2">
-                    <div class="callout"><i class="fas fa-flask"></i>Probiere es: Lege die Tabelle <code>tags</code> selbst an – mit <code>photo_id</code> als Fremdschlüssel auf <code>photos</code>. Tipp: Mit <code>https://&lt;hub&gt;.instahub.org/dba/updateTags</code> kannst du danach automatisch Hashtags aus den Bildbeschreibungen extrahieren.</div>
+                    <div class="callout"><i class="fas fa-flask"></i>Erinnerung: Lege die Tabelle <code>tags</code> selbst an – mit <code>photo_id</code> als Fremdschlüssel auf <code>photos</code>. Tipp: Mit <code>https://&lt;hub&gt;.instahub.org/dba/updateTags</code> kannst du danach automatisch Hashtags aus den Bildbeschreibungen extrahieren.</div>
                 </div>
             </div>
         </section>
 
-        <!-- FOLIE 9: SELECT & Co -->
+        <!-- FOLIE 6: SELECT & Co -->
         <section class="slide">
             <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-magnifying-glass"></i> Wiederholung: SELECT &amp; Co.</h2>
+                <h2 class="gradient-text animated"><i class="fas fa-magnifying-glass"></i> SELECT – Spalten auswählen, ordnen, begrenzen</h2>
                 <div class="cols2">
                     <div class="code-window animated">
-                        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">abfragenInstaHub_01</span></div>
-                        <pre><span class="cm">// Projektion: nur bestimmte Spalten</span>
+                        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung in einem Blick</span></div>
+                        <pre><span class="cm">// Projektion: nur bestimmte Spalten zeigen</span>
 <span class="kw">SELECT</span> username, city <span class="kw">FROM</span> users
 
-<span class="cm">// Sortierung (Standard: ASC aufsteigend)</span>
+<span class="cm">// Sortieren (Standard: ASC aufsteigend)</span>
 <span class="kw">SELECT</span> username, centimeters <span class="kw">FROM</span> users
 <span class="kw">ORDER BY</span> centimeters <span class="kw">DESC</span>
 
-<span class="cm">// Duplikate ausblenden</span>
+<span class="cm">// Doppelte Werte nur einmal zeigen</span>
 <span class="kw">SELECT DISTINCT</span> city <span class="kw">FROM</span> users
 
-<span class="cm">// Anzahl der Zeilen begrenzen</span>
+<span class="cm">// Nur die ersten Zeilen anzeigen</span>
 <span class="kw">SELECT</span> username <span class="kw">FROM</span> users <span class="kw">LIMIT</span> 5</pre>
                     </div>
                     <div>
@@ -534,19 +328,19 @@
                             <tr><td>eliana157</td><td>176</td></tr>
                         </table>
                         <div class="frag" data-g="1">
-                            <div class="callout"><i class="fas fa-bolt"></i><b>Expertenaufgabe:</b> Zeige die <b>5 größten Mitglieder</b> – kombiniere <code>ORDER BY</code> und <code>LIMIT</code>! Und: Zeige die 3 <b>jüngsten</b> – Achtung, ein späteres Geburtsdatum bedeutet jünger!</div>
+                            <div class="callout"><i class="fas fa-bolt"></i>Das Prinzip: <code>SELECT</code> wählt <b>Spalten</b> (Projektion), <code>FROM</code> nennt die <b>Tabelle</b>, <code>ORDER BY</code> sortiert <b>Zeilen</b>, <code>DISTINCT</code> entfernt <b>Duplikate</b>, <code>LIMIT</code> begrenzt die <b>Anzahl</b>.</div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FOLIE 10: WHERE -->
+        <!-- FOLIE 7: WHERE -->
         <section class="slide">
             <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-filter"></i> Selektion: WHERE</h2>
+                <h2 class="gradient-text animated"><i class="fas fa-filter"></i> WHERE – Zeilen gezielt auswählen (Selektion)</h2>
                 <div class="code-window animated">
-                    <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">abfragenInstaHub_02</span></div>
+                    <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung</span></div>
                     <pre><span class="cm">// Vergleiche: =  !=  &lt;  &gt;  &lt;=  &gt;=</span>
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> users <span class="kw">WHERE</span> gender = 'female'
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> users <span class="kw">WHERE</span> centimeters &gt; 180
@@ -559,21 +353,21 @@
 <span class="kw">WHERE</span> city = 'Berlin' <span class="kw">AND</span> gender = 'male' <span class="kw">AND NOT</span> name <span class="kw">LIKE</span> 'F%'</pre>
                 </div>
                 <div class="frag" data-g="1">
-                    <div class="callout"><i class="fas fa-triangle-exclamation"></i><b>Achtung, Klammer-Falle!</b> <code>city = 'Berlin' AND gender = 'male' OR gender = 'female'</code> liefert <b>alle</b> Frauen – auch die aus München! Klammern setzen: <code>city = 'Berlin' AND (gender = 'male' OR gender = 'female')</code></div>
-                </div>
-                <div class="frag" data-g="2">
                     <div class="chip-row">
-                        <div class="chip">Erna sucht eine Bekannte aus Berlin – Vorname Bea <b>oder</b> Naomi. Wie lautet die Abfrage?</div>
+                        <div class="chip"><b>WHERE</b> filtert <b>Zeilen</b> nach Bedingungen – nur wahre Zeilen kommen ins Ergebnis</div>
                         <div class="chip">Text in <b>Hochkommas</b>, Zahlen ohne!</div>
                     </div>
+                </div>
+                <div class="frag" data-g="2">
+                    <div class="callout"><i class="fas fa-triangle-exclamation"></i><b>Klammer-Falle:</b> <code>city = 'Berlin' AND gender = 'male' OR gender = 'female'</code> liefert <b>alle</b> Frauen! Klammern setzen: <code>city = 'Berlin' AND (gender = 'male' OR gender = 'female')</code></div>
                 </div>
             </div>
         </section>
 
-        <!-- FOLIE 11: Aggregatfunktionen -->
+        <!-- FOLIE 8: Aggregatfunktionen -->
         <section class="slide">
             <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-calculator"></i> Aggregatfunktionen</h2>
+                <h2 class="gradient-text animated"><i class="fas fa-calculator"></i> Aggregatfunktionen – viele Werte, eine Zahl</h2>
                 <div class="cols2-equal">
                     <div>
                         <table class="db-table animated">
@@ -587,28 +381,27 @@
                         <p class="hint animated">Mit <b>AS</b> bekommt die Ergebnisspalte einen sprechenden Namen.</p>
                     </div>
                     <div class="code-window animated">
-                        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">abfragenInstaHub_03</span></div>
-                        <pre><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahl
+                        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung</span></div>
+                        <pre><span class="cm">// Wie viele Mitglieder gibt es?</span>
+<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahl
 <span class="kw">FROM</span> users
 
+<span class="cm">// Wie groß, wie alt, wie durchschnittlich?</span>
 <span class="kw">SELECT</span> <span class="fn">MIN</span>(centimeters), <span class="fn">MAX</span>(centimeters),
        <span class="fn">ROUND</span>(<span class="fn">AVG</span>(centimeters), 1) <span class="kw">AS</span> durchschnitt
-<span class="kw">FROM</span> users
-
-<span class="cm">// Wann hat sich das letzte Mitglied registriert?</span>
-<span class="kw">SELECT</span> <span class="fn">MAX</span>(created_at) <span class="kw">FROM</span> users</pre>
+<span class="kw">FROM</span> users</pre>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FOLIE 12: GROUP BY / HAVING -->
+        <!-- FOLIE 9: GROUP BY / HAVING -->
         <section class="slide">
             <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-layer-group"></i> Gruppieren: GROUP BY &amp; HAVING</h2>
+                <h2 class="gradient-text animated"><i class="fas fa-layer-group"></i> GROUP BY &amp; HAVING – gruppieren und filtern</h2>
                 <div class="code-window animated">
-                    <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">abfragenInstaHub_04</span></div>
-                    <pre><span class="cm">// Mitglieder je Stadt</span>
+                    <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung</span></div>
+                    <pre><span class="cm">// Wie viele Mitglieder gibt es je Stadt?</span>
 <span class="kw">SELECT</span> city, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahlUser
 <span class="kw">FROM</span> users
 <span class="kw">GROUP BY</span> city
@@ -621,81 +414,22 @@
                 </div>
                 <div class="frag" data-g="1">
                     <div class="chip-row">
-                        <div class="chip"><b>GROUP BY</b> fasst Zeilen mit gleichem Wert zu Gruppen zusammen</div>
+                        <div class="chip"><b>GROUP BY</b> fasst Zeilen mit gleichem Wert zu Gruppen zusammen – die Aggregatfunktion rechnet dann je Gruppe</div>
                         <div class="chip"><b>HAVING</b> filtert die <b>Ergebnisse</b> – WHERE kann keine Aggregatfunktion prüfen!</div>
                     </div>
                 </div>
-                <div class="frag" data-g="2">
-                    <div class="callout"><i class="fas fa-chart-simple"></i>Datenanalyse light: Wie viele Zugriffe kommen auf InstaHub <b>pro Gerät</b>? → <code>SELECT device, COUNT(*) FROM analytics GROUP BY device</code> – die Analytics-Tabelle zeigt dir, was das Netzwerk über seine Nutzer speichert. Mehr dazu gleich!</div>
-                </div>
             </div>
         </section>
 
-        <!-- FOLIE 13: JOINs -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-link"></i> Level 2: Abfragen über mehrere Tabellen (JOIN)</h2>
-                <div class="code-window animated">
-                    <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">verbundInstaHub_01/02 · Fotos mit zugehörigem Nutzernamen</span></div>
-                    <pre><span class="kw">SELECT</span> users.username, photos.url, photos.description
-<span class="kw">FROM</span> users <span class="kw">INNER JOIN</span> photos
-<span class="kw">ON</span> photos.user_id = users.id</pre>
-                </div>
-                <div class="frag" data-g="1">
-                    <div class="cols2">
-                        <div class="code-window">
-                            <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title"> dieselbe Abfrage als „Verbund"-Schreibweise</span></div>
-                            <pre><span class="kw">SELECT</span> users.username, photos.url
-<span class="kw">FROM</span> users, photos
-<span class="kw">WHERE</span> user_id = users.id</pre>
-                        </div>
-                        <div>
-                            <div class="callout" style="margin-top:0;"><i class="fas fa-star"></i><b>Instagram-Style:</b> Die <b>Top 10</b> der am häufigsten gelikten Fotos?<br><code>SELECT photos.url, COUNT(likes.id) AS likes FROM photos JOIN likes ON likes.photo_id = photos.id GROUP BY photos.id ORDER BY likes DESC LIMIT 10</code></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="frag" data-g="2">
-                    <div class="chip-row">
-                        <div class="chip">JOIN verbindet über den <b>Fremdschlüssel</b>: <code>photos.user_id = users.id</code></div>
-                        <div class="chip">Wer folgt <b>wem</b>? follows JOIN users <b>zweimal</b> – follower_id und following_id!</div>
-                        <div class="chip">Noch mächtiger: <b>Unterabfragen</b> – <code>WHERE users.id = (SELECT …)</code></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOLIE 14: Tracking & Werbung -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-user-secret"></i> Was weiß InstaHub über dich?</h2>
-                <div class="cols2-equal">
-                    <div class="feature-card animated">
-                        <div class="feature-icon"><i class="fas fa-rectangle-ad"></i></div>
-                        <h3>Tabelle ads – Werbung</h3>
-                        <p>Welche Anzeige dir gezeigt wird, entscheidet eine <b>SQL-Abfrage</b> mit <code>query</code>, <code>priority</code> und den Platzhaltern <code>$user</code> und <code>$photo</code> – personalisierte Werbung, ganz ohne Magie.</p>
-                        <div class="feature-bar"><div class="fill" style="width: 85%;"></div></div>
-                    </div>
-                    <div class="feature-card animated">
-                        <div class="feature-icon"><i class="fas fa-radar"></i></div>
-                        <h3>Tabelle analytics – Tracking</h3>
-                        <p>Wer ruft welches Foto auf? Gespeichert werden <b>IP-Adresse, Browser, Betriebssystem, Gerät</b> – der letzte IP-Block wird aus Datenschutzgründen genullt.</p>
-                        <div class="feature-bar"><div class="fill" style="width: 95%;"></div></div>
-                    </div>
-                </div>
-                <div class="callout animated"><i class="fas fa-scale-balanced"></i>Zum Nachdenken: Instagram &amp; Co. speichern genau solche Daten – nur in Milliardenfachem Ausmaß. Was ist mit euren Daten erlaubt (DSGVO)? Wo beginnt Manipulation durch personalisierte Werbung? Genau darüber reden wir in dieser Einheit – und du kannst es hier <b>selbst in SQL nachweisen</b>.</div>
-            </div>
-        </section>
-
-        <!-- FOLIE 15: Abschluss -->
+        <!-- FOLIE 10: Abschluss -->
         <section class="slide cta-slide">
             <div class="slide-content">
                 <h2 class="gradient-text animated">Jetzt bist du dran!</h2>
-                <p class="animated">Leg deinen eigenen Hub an – und arbeite die Arbeitsblätter durch.</p>
+                <p class="animated">Leg deinen eigenen Hub an – und bearbeite das Arbeitsblatt zur Tabelle <b>users</b>.</p>
                 <ul class="check-list animated">
                     <li><i class="fas fa-check-circle"></i> SELECT / WHERE / ORDER BY / DISTINCT / LIMIT sicher anwenden</li>
                     <li><i class="fas fa-check-circle"></i> Aggregatfunktionen mit GROUP BY und HAVING auswerten</li>
                     <li><i class="fas fa-check-circle"></i> Tabellen mit CREATE TABLE anlegen – PK und FK verstehen</li>
-                    <li><i class="fas fa-check-circle"></i> JOINs über mehrere Tabellen formulieren</li>
                 </ul>
                 <div class="cta-buttons animated">
                     <span class="cta-button primary"><i class="fas fa-right-to-bracket"></i> admin.instahub.org/hubs/create</span>
@@ -709,7 +443,7 @@
     <!-- Navigation -->
     <div class="navigation">
         <button id="prev" aria-label="Zurück"><i class="fas fa-chevron-left"></i></button>
-        <span class="slide-counter">1 / 15</span>
+        <span class="slide-counter">1 / 10</span>
         <button id="next" aria-label="Vor"><i class="fas fa-chevron-right"></i></button>
     </div>
 

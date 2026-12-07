@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kardinalitäten &amp; Beziehungen mit InstaHub</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #1b1e46;
+            --bg-darker: #12142f;
+            --bg-card: rgba(255,255,255,0.07);
+            --text-muted: #b9c1e6;
+            --border-color: rgba(255,255,255,0.22);
+        }
+        * { font-variant-ligatures: none; }
+        .slide p, .slide li, .column-item p, .hint { color: #fff; }
+        .hint { font-size: 0.92rem; opacity: .92; }
+
+        .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 232px; background: rgba(10,10,35,0.82); backdrop-filter: blur(14px); border-right: 1px solid var(--border-color); padding: 18px 0; z-index: 50; overflow-y: auto; }
+        .sidebar .brand { font-weight: 700; font-size: .95rem; color: #fff; padding: 4px 20px 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 10px; }
+        .sidebar .brand i { color: #7c6cf0; margin-right: 7px; }
+        .sidebar a { display: flex; align-items: center; gap: 9px; padding: 8px 20px; color: var(--text-muted); text-decoration: none; font-size: .82rem; transition: all .15s; border-left: 3px solid transparent; }
+        .sidebar a:hover { color: #fff; background: rgba(255,255,255,.05); }
+        .sidebar a.active { color: #fff; background: linear-gradient(90deg, rgba(124,108,240,.28), transparent); border-left-color: #7c6cf0; }
+        .sidebar a .n { display: inline-flex; width: 22px; height: 22px; border-radius: 7px; background: rgba(255,255,255,.09); align-items: center; justify-content: center; font-size: .68rem; font-weight: 600; }
+        .sidebar a.active .n { background: linear-gradient(135deg, #7c6cf0, #4f8cff); color: #fff; }
+        .presentation-container { margin-left: 232px; }
+
+        .cols2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; align-items: start; margin-top: 10px; }
+        .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: start; margin-top: 14px; }
+        .frag { opacity: 0; transform: translateY(16px); transition: all .45s ease; pointer-events: none; }
+        .frag.on { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .callout { background: linear-gradient(135deg, rgba(124,108,240,.22), rgba(79,140,255,.14)); border: 1px solid rgba(124,108,240,.5); border-radius: 14px; padding: 14px 20px; margin: 12px 0; color: #fff; font-size: .9rem; }
+        .callout i { color: #ffd93d; margin-right: 8px; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+        .chip { background: rgba(255,255,255,.08); border: 1px solid var(--border-color); border-radius: 999px; padding: 7px 16px; font-size: .84rem; color: #fff; }
+        .chip b { color: #ffd93d; }
+        .chip code { font-family: 'JetBrains Mono', monospace; color: #9ff3ff; }
+
+        .uml-wrap { background: rgba(255,255,255,.06); border: 1px solid var(--border-color); border-radius: 16px; padding: 10px 12px; margin-top: 4px; }
+        .uml-box { fill: #d9dbe4; stroke: #3d4050; stroke-width: 2; }
+        .uml-head { font-weight: 800; fill: #16171d; }
+        .uml-attr { fill: #2a2b35; }
+        .uml-line { stroke: #eef1ff; stroke-width: 2.4; }
+        .uml-kz { font-weight: 800; fill: #ffffff; }
+        .uml-verb { font-style: italic; font-weight: 600; fill: #b9a6ff; }
+
+        .mini-tables { display: flex; gap: 16px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
+        .mini-card { flex: 0 1 auto; }
+        .mini-card .cap { text-align: center; font-size: .8rem; font-weight: 600; color: #ffd93d; margin-bottom: 4px; }
+        table.mini { border-collapse: collapse; font-size: .74rem; background: rgba(255,255,255,.05); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; }
+        table.mini th { background: linear-gradient(135deg, #7c6cf0, #4f8cff); color: #fff; padding: 5px 11px; text-align: left; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+        table.mini td { padding: 4px 11px; color: #eef; border-bottom: 1px solid rgba(255,255,255,.08); font-family: 'JetBrains Mono', monospace; }
+        table.mini tr:nth-child(even) td { background: rgba(255,255,255,.03); }
+        td.fk, th.fk { color: #9ff3ff; font-weight: 700; }
+        .merge-arrow { font-size: 1.5rem; color: #ffd93d; align-self: center; }
+
+        .rule-card { background: rgba(255,255,255,.06); border: 1px solid var(--border-color); border-left: 5px solid #7c6cf0; border-radius: 12px; padding: 14px 20px; margin-bottom: 14px; text-align: left; }
+        .rule-card h3 { font-size: 1.05rem; margin: 0 0 6px; color: #fff; }
+        .rule-card h3 .kz { color: #ffd93d; font-family: 'JetBrains Mono', monospace; }
+        .rule-card p { font-size: .9rem; margin: 0; color: #fff; }
+        .rule-card.o { border-left-color: #28c840; }
+        .rule-card.nm { border-left-color: #ff9f6b; }
+
+        .code-window { background: #0d0f24; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; box-shadow: 0 18px 45px rgba(0,0,0,.45); overflow: hidden; margin: 18px 0; text-align: left; }
+        .code-head { display: flex; align-items: center; gap: 8px; padding: 11px 16px; background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.1); }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+        .code-title { margin-left: 10px; color: var(--text-muted); font-size: .8rem; font-family: 'JetBrains Mono', monospace; }
+        .code-window pre { margin: 0; padding: 18px 22px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 1.0rem; line-height: 1.62; color: #e8ebff; }
+        .kw { color: #c792ea; font-weight: 600; } .fn { color: #82aaff; } .cm { color: #7a83b8; font-style: italic; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="brand"><i class="fas fa-diagram-project"></i>Kardinalitäten</div>
+        <a data-slide="0" class="active"><span class="n">1</span>Titel</a>
+        <a data-slide="1"><span class="n">2</span>Modellierung!</a>
+        <a data-slide="2"><span class="n">3</span>Datenmodell InstaHub</a>
+        <a data-slide="3"><span class="n">4</span>1:1-Beziehung</a>
+        <a data-slide="4"><span class="n">5</span>1:n-Beziehung</a>
+        <a data-slide="5"><span class="n">6</span>n:m-Beziehung</a>
+        <a data-slide="6"><span class="n">7</span>Zusammenfassung</a>
+        <a data-slide="7"><span class="n">8</span>Anwenden auf InstaHub</a>
+        <a data-slide="8"><span class="n">9</span>Ausblick</a>
+    </nav>
+
+    <div class="presentation-container">
+
+        <!-- FOLIE 1: Titel -->
+        <section class="slide active gradient-slide">
+            <div class="slide-content">
+                <h1 class="gradient-text animated">Kardinalitäten &amp; Beziehungen</h1>
+                <p class="subtitle animated">1:1 · 1:n · n:m – vom Modell zur Tabelle, mit InstaHub</p>
+                <p class="author animated">Matthias Glienke · Informatik 10 · LB1</p>
+                <div class="date animated">Winter 2026/27</div>
+                <div class="decorative-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 2: Es dreht sich alles um Modellierung -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-cubes"></i> Es dreht sich alles um Modellierung!</h2>
+                <div class="cols3">
+                    <div class="rule-card animated">
+                        <h3><i class="fas fa-mountain" style="color:#7c6cf0;"></i> Realität</h3>
+                        <p>Szenario &amp; Beschreibung: Nutzer laden Fotos hoch, liken, kommentieren, folgen sich – und InstaHub zeigt Werbung.</p>
+                    </div>
+                    <div class="rule-card animated">
+                        <h3><i class="fas fa-diagram-project" style="color:#7c6cf0;"></i> OO-Modell</h3>
+                        <p>Klassen (users, photos, …) mit Attributen – und <b>Beziehungen</b> zwischen den Klassen, mit Verben und Leserichtung.</p>
+                    </div>
+                    <div class="rule-card animated">
+                        <h3><i class="fas fa-table" style="color:#7c6cf0;"></i> DB-Schema</h3>
+                        <p>Tabellen mit Datentypen, Primärschlüssel – und die Beziehungen als <b>Fremdschlüssel</b>. Genau das lernen wir heute!</p>
+                    </div>
+                </div>
+                <div class="callout animated"><i class="fas fa-wand-magic-sparkles"></i>Unser <b>Standardtrick: Bilde Sätze!</b> Lies die Beziehung als Satz mit Verben und zähle: „Ein Nutzer lädt (mehrere) Fotos hoch. Ein Foto gehört zu genau einem Nutzer." Die Zahlen sind die <b>Kardinalitäten</b>.</div>
+            </div>
+        </section>
+
+        <!-- FOLIE 3: Datenmodell InstaHub -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-project-diagram"></i> Das Datenmodell von InstaHub</h2>
+                <div class="uml-wrap animated">
+                    <svg viewBox="0 0 1140 440" width="100%" style="max-height: 400px;" font-family="Poppins, sans-serif">
+                        <line x1="260" y1="110" x2="460" y2="110" class="uml-line"/>
+                        <line x1="680" y1="110" x2="880" y2="110" class="uml-line"/>
+                        <line x1="150" y1="190" x2="330" y2="292" class="uml-line"/>
+                        <line x1="490" y1="190" x2="440" y2="292" class="uml-line"/>
+                        <line x1="650" y1="190" x2="740" y2="292" class="uml-line"/>
+                        <text x="272" y="102" class="uml-kz" font-size="17">1</text>
+                        <text x="440" y="102" class="uml-kz" font-size="17">n</text>
+                        <text x="692" y="102" class="uml-kz" font-size="17">1</text>
+                        <text x="860" y="102" class="uml-kz" font-size="17">n</text>
+                        <text x="160" y="216" class="uml-kz" font-size="17">1</text>
+                        <text x="316" y="288" class="uml-kz" font-size="17">n</text>
+                        <text x="472" y="212" class="uml-kz" font-size="17">1</text>
+                        <text x="444" y="288" class="uml-kz" font-size="17">n</text>
+                        <text x="628" y="212" class="uml-kz" font-size="17">1</text>
+                        <text x="730" y="288" class="uml-kz" font-size="17">n</text>
+                        <text x="322" y="98" class="uml-verb" font-size="16">lädt hoch &gt;</text>
+                        <text x="742" y="98" class="uml-verb" font-size="16">hat &gt;</text>
+                        <text x="196" y="252" class="uml-verb" font-size="15">vergibt &gt;</text>
+                        <text x="420" y="246" class="uml-verb" font-size="15">erhält &gt;</text>
+                        <text x="648" y="246" class="uml-verb" font-size="15">hat &gt;</text>
+                        <rect x="40" y="40" width="220" height="150" class="uml-box"/>
+                        <text x="150" y="68" class="uml-head" font-size="19" text-anchor="middle">users</text>
+                        <text x="56" y="96" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="56" y="116" class="uml-attr" font-size="13">username, name</text>
+                        <text x="56" y="136" class="uml-attr" font-size="13">email, city, country</text>
+                        <text x="56" y="156" class="uml-attr" font-size="13">gender, centimeters, role</text>
+                        <text x="56" y="176" class="uml-attr" font-size="13" font-style="italic">…</text>
+                        <rect x="460" y="40" width="220" height="150" class="uml-box"/>
+                        <text x="570" y="68" class="uml-head" font-size="19" text-anchor="middle">photos</text>
+                        <text x="476" y="96" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="476" y="116" class="uml-attr" font-size="13">user_id (FK)</text>
+                        <text x="476" y="136" class="uml-attr" font-size="13">description</text>
+                        <text x="476" y="156" class="uml-attr" font-size="13">url</text>
+                        <text x="476" y="176" class="uml-attr" font-size="13">created_at …</text>
+                        <rect x="880" y="40" width="220" height="150" class="uml-box"/>
+                        <text x="990" y="68" class="uml-head" font-size="19" text-anchor="middle">comments</text>
+                        <text x="896" y="96" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="896" y="116" class="uml-attr" font-size="13">user_id (FK)</text>
+                        <text x="896" y="136" class="uml-attr" font-size="13">photo_id (FK)</text>
+                        <text x="896" y="156" class="uml-attr" font-size="13">body</text>
+                        <text x="896" y="176" class="uml-attr" font-size="13">created_at …</text>
+                        <rect x="250" y="292" width="220" height="110" class="uml-box"/>
+                        <text x="360" y="320" class="uml-head" font-size="18" text-anchor="middle">likes</text>
+                        <text x="266" y="348" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="266" y="368" class="uml-attr" font-size="13">photo_id (FK), user_id (FK)</text>
+                        <rect x="670" y="292" width="220" height="110" class="uml-box"/>
+                        <text x="780" y="320" class="uml-head" font-size="18" text-anchor="middle">tags</text>
+                        <text x="686" y="348" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="686" y="368" class="uml-attr" font-size="13">photo_id (FK), name</text>
+                        <text x="570" y="420" class="uml-attr" font-size="14" text-anchor="middle" fill="#c9d0f5">Unterstrichen = Primärschlüssel · (FK) = Fremdschlüssel, zeigt auf die id einer anderen Tabelle</text>
+                    </svg>
+                </div>
+                <p class="hint animated" style="margin-top: 2px;">Frage an euch: <b style="color:#ffd93d;">Bilde Sätze!</b> Welche Beziehungstypen stecken hier drin? Wir schauen uns die drei Fälle einzeln an.</p>
+            </div>
+        </section>
+
+        <!-- FOLIE 4: 1:1 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-diagram-project"></i> Kardinalitäten (1): Die 1:1-Beziehung</h2>
+                <div class="uml-wrap animated" style="max-width: 720px; margin: 0 auto;">
+                    <svg viewBox="0 0 640 120" width="100%" font-family="Poppins, sans-serif">
+                        <rect x="30" y="20" width="200" height="80" class="uml-box"/>
+                        <text x="130" y="48" class="uml-head" font-size="18" text-anchor="middle">users</text>
+                        <text x="46" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="46" y="92" class="uml-attr" font-size="13">username, name …</text>
+                        <rect x="410" y="20" width="200" height="80" class="uml-box"/>
+                        <text x="510" y="48" class="uml-head" font-size="18" text-anchor="middle">sessions</text>
+                        <text x="426" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="426" y="92" class="uml-attr" font-size="13">ip_address, last_activity</text>
+                        <line x1="230" y1="60" x2="410" y2="60" class="uml-line"/>
+                        <text x="244" y="52" class="uml-kz" font-size="16">1</text>
+                        <text x="392" y="52" class="uml-kz" font-size="16">1</text>
+                        <text x="258" y="80" class="uml-verb" font-size="15">hat &gt;</text>
+                    </svg>
+                </div>
+                <p class="hint animated" style="text-align:center;">Bilde Sätze: „Ein Nutzer hat genau <b style="color:#ffd93d;">eine</b> Session. Eine Session gehört zu genau <b style="color:#ffd93d;">einem</b> Nutzer."</p>
+                <div class="mini-tables frag" data-g="1">
+                    <div class="mini-card">
+                        <div class="cap">users</div>
+                        <table class="mini">
+                            <tr><th>id</th><th>username</th></tr>
+                            <tr><td>7</td><td>samina369</td></tr>
+                            <tr><td>42</td><td>leon34</td></tr>
+                        </table>
+                    </div>
+                    <div class="merge-arrow">⟷</div>
+                    <div class="mini-card">
+                        <div class="cap">hat (Beziehungstabelle)</div>
+                        <table class="mini">
+                            <tr><th class="fk">user_id</th><th class="fk">session_id</th></tr>
+                            <tr><td>7</td><td>101</td></tr>
+                            <tr><td>42</td><td>102</td></tr>
+                        </table>
+                    </div>
+                    <div class="merge-arrow">⟷</div>
+                    <div class="mini-card">
+                        <div class="cap">sessions</div>
+                        <table class="mini">
+                            <tr><th>id</th><th>ip_address</th></tr>
+                            <tr><td>101</td><td>10.0.4.19</td></tr>
+                            <tr><td>102</td><td>10.0.9.2</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="frag" data-g="2">
+                    <div class="callout"><i class="fas fa-lightbulb"></i>Die Beziehungstabelle kann mit <b>einer der beiden</b> Objekttabellen <b>verschmolzen</b> werden: In einer „1-Seite" taucht dann der Primärschlüssel der anderen „1-Seite" als <b>Fremdschlüssel</b> auf. <b>Achtung:</b> Leere Felder (NULL-Werte) können auftreten – nach Möglichkeit <b>vermeiden</b>!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 5: 1:n -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-diagram-project"></i> Kardinalitäten (2): Die 1:n-Beziehung</h2>
+                <div class="uml-wrap animated" style="max-width: 720px; margin: 0 auto;">
+                    <svg viewBox="0 0 640 120" width="100%" font-family="Poppins, sans-serif">
+                        <rect x="30" y="20" width="200" height="80" class="uml-box"/>
+                        <text x="130" y="48" class="uml-head" font-size="18" text-anchor="middle">users</text>
+                        <text x="46" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="46" y="92" class="uml-attr" font-size="13">username, name …</text>
+                        <rect x="410" y="20" width="200" height="80" class="uml-box"/>
+                        <text x="510" y="48" class="uml-head" font-size="18" text-anchor="middle">photos</text>
+                        <text x="426" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="426" y="92" class="uml-attr" font-size="13">description, url …</text>
+                        <line x1="230" y1="60" x2="410" y2="60" class="uml-line"/>
+                        <text x="244" y="52" class="uml-kz" font-size="16">1</text>
+                        <text x="392" y="52" class="uml-kz" font-size="16">n</text>
+                        <text x="258" y="80" class="uml-verb" font-size="15">lädt hoch &gt;</text>
+                    </svg>
+                </div>
+                <p class="hint animated" style="text-align:center;">Bilde Sätze: „Ein Nutzer lädt (mehrere) <b style="color:#ffd93d;">n</b> Fotos hoch. Ein Foto gehört zu genau <b style="color:#ffd93d;">einem</b> Nutzer."</p>
+                <div class="mini-tables frag" data-g="1">
+                    <div class="mini-card">
+                        <div class="cap">users (1-Seite)</div>
+                        <table class="mini">
+                            <tr><th>id</th><th>username</th></tr>
+                            <tr><td>7</td><td>samina369</td></tr>
+                            <tr><td>42</td><td>leon34</td></tr>
+                        </table>
+                    </div>
+                    <div class="merge-arrow">⟷</div>
+                    <div class="mini-card">
+                        <div class="cap">lädt_hoch (Beziehungstabelle)</div>
+                        <table class="mini">
+                            <tr><th class="fk">user_id</th><th class="fk">photo_id</th></tr>
+                            <tr><td>7</td><td>1201</td></tr>
+                            <tr><td>7</td><td>1205</td></tr>
+                            <tr><td>42</td><td>1342</td></tr>
+                        </table>
+                    </div>
+                    <div class="merge-arrow">⟷</div>
+                    <div class="mini-card">
+                        <div class="cap">photos (n-Seite)</div>
+                        <table class="mini">
+                            <tr><th>id</th><th>description</th></tr>
+                            <tr><td>1201</td><td>#sonne</td></tr>
+                            <tr><td>1205</td><td>#strand</td></tr>
+                            <tr><td>1342</td><td>#katzen</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="frag" data-g="2">
+                    <div class="mini-tables" style="justify-content: center;">
+                        <div class="merge-arrow">⟶</div>
+                        <div class="mini-card">
+                            <div class="cap">photos – mit der n-Seite verschmolzen</div>
+                            <table class="mini">
+                                <tr><th>id</th><th class="fk">user_id</th><th>description</th></tr>
+                                <tr><td>1201</td><td class="fk">7</td><td>#sonne</td></tr>
+                                <tr><td>1205</td><td class="fk">7</td><td>#strand</td></tr>
+                                <tr><td>1342</td><td class="fk">42</td><td>#katzen</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="callout"><i class="fas fa-lightbulb"></i>Die Beziehungstabelle wird mit der <b>n-Seite</b> verschmolzen. In der n-Tabelle taucht dann der Primärschlüssel der „1-Seite" als <b>Fremdschlüssel</b> auf – hier: <code>photos.user_id</code> verweist auf <code>users.id</code>.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 6: n:m -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-diagram-project"></i> Kardinalitäten (3): Die n:m-Beziehung</h2>
+                <div class="uml-wrap animated" style="max-width: 720px; margin: 0 auto;">
+                    <svg viewBox="0 0 640 120" width="100%" font-family="Poppins, sans-serif">
+                        <rect x="30" y="20" width="200" height="80" class="uml-box"/>
+                        <text x="130" y="48" class="uml-head" font-size="18" text-anchor="middle">users</text>
+                        <text x="46" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="46" y="92" class="uml-attr" font-size="13">username, name …</text>
+                        <rect x="410" y="20" width="200" height="80" class="uml-box"/>
+                        <text x="510" y="48" class="uml-head" font-size="18" text-anchor="middle">photos</text>
+                        <text x="426" y="74" class="uml-attr" font-size="13" text-decoration="underline">id</text>
+                        <text x="426" y="92" class="uml-attr" font-size="13">description, url …</text>
+                        <line x1="230" y1="60" x2="410" y2="60" class="uml-line"/>
+                        <text x="244" y="52" class="uml-kz" font-size="16">n</text>
+                        <text x="392" y="52" class="uml-kz" font-size="16">m</text>
+                        <text x="258" y="80" class="uml-verb" font-size="15">liked &gt;</text>
+                    </svg>
+                </div>
+                <p class="hint animated" style="text-align:center;">Bilde Sätze: „Ein Nutzer liked (mehrere) <b style="color:#ffd93d;">m</b> Fotos. Ein Foto wird von (mehreren) <b style="color:#ffd93d;">n</b> Nutzern geliked."</p>
+                <div class="mini-tables frag" data-g="1">
+                    <div class="mini-card">
+                        <div class="cap">users</div>
+                        <table class="mini">
+                            <tr><th>id</th><th>username</th></tr>
+                            <tr><td>7</td><td>samina369</td></tr>
+                            <tr><td>42</td><td>leon34</td></tr>
+                            <tr><td>88</td><td>maja217</td></tr>
+                        </table>
+                    </div>
+                    <div class="merge-arrow">⟷</div>
+                    <div class="mini-card">
+                        <div class="cap">likes – bleibt eigene Tabelle!</div>
+                        <table class="mini">
+                            <tr><th class="fk">user_id</th><th class="fk">photo_id</th></tr>
+                            <tr><td>7</td><td>1201</td></tr>
+                            <tr><td>7</td><td>1342</td></tr>
+                            <tr><td>42</td><td>1201</td></tr>
+                            <tr><td>88</td><td>1342</td></tr>
+                        </table>
+                    </div>
+                    <div class="merge-arrow">⟷</div>
+                    <div class="mini-card">
+                        <div class="cap">photos</div>
+                        <table class="mini">
+                            <tr><th>id</th><th>description</th></tr>
+                            <tr><td>1201</td><td>#sonne</td></tr>
+                            <tr><td>1342</td><td>#katzen</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="frag" data-g="2">
+                    <div class="callout"><i class="fas fa-ban"></i>Bei n:m-Beziehungen ist <b>Verschmelzen nicht möglich</b>! Die Beziehungstabelle bleibt <b>eigene Tabelle</b> – ihr Primärschlüssel setzt sich aus <b>beiden Fremdschlüsseln</b> zusammen. Genauso funktionieren <code>follows</code> (Nutzer folgen Nutzern) und <code>tags</code> als Foto-Schlagworte.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 7: Zusammenfassung -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-clipboard-check"></i> Zusammenfassung: Die drei Fälle</h2>
+                <div class="rule-card animated">
+                    <h3><span class="kz">1:1</span> – Beziehungen</h3>
+                    <p>Die Beziehungstabelle kann mit <b>einer der beiden</b> Objekttabellen <b>verschmolzen</b> werden. In einer „1-Seite" taucht dann der Primärschlüssel der anderen „1-Seite" als Fremdschlüssel auf. <b>Versuche NULL-Werte zu vermeiden!</b></p>
+                </div>
+                <div class="rule-card o animated">
+                    <h3><span class="kz">1:n</span> – Beziehungen</h3>
+                    <p>Die Beziehungstabelle kann mit der <b>„n-Seite" verschmolzen</b> werden. In der n-Tabelle taucht dann der Primärschlüssel der „1-Seite" als <b>Fremdschlüssel</b> auf.</p>
+                </div>
+                <div class="rule-card nm animated">
+                    <h3><span class="kz">n:m</span> – Beziehungen</h3>
+                    <p>Die erzeugte Beziehungstabelle lässt sich <b>nicht</b> mit einer der beiden Objekttabellen verschmelzen! Der Primärschlüssel der Beziehungstabelle ist <b>zusammengesetzt aus beiden Fremdschlüsseln</b> der Objekttabellen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 8: Anwenden auf InstaHub -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-flask"></i> Anwenden: Kardinalitäten in InstaHub finden</h2>
+                <div class="cols2">
+                    <div class="animated">
+                        <ul style="text-align:left; padding-left: 0; list-style: none;">
+                            <li style="padding:8px 0;"><i class="fas fa-1" style="color:#ffd93d;"></i>&nbsp; Öffne dein SQL-Fenster und gib <b>alle Tabellen</b> deines Hubs aus</li>
+                            <li style="padding:8px 0;"><i class="fas fa-2" style="color:#ffd93d;"></i>&nbsp; Zeichne das <b>Klassendiagramm</b> mit Beziehungen, Verben und Kardinalitäten</li>
+                            <li style="padding:8px 0;"><i class="fas fa-3" style="color:#ffd93d;"></i>&nbsp; Bestimme für jede Beziehung: <b>1:1, 1:n oder n:m?</b></li>
+                            <li style="padding:8px 0;"><i class="fas fa-4" style="color:#ffd93d;"></i>&nbsp; Entscheide: <b>Verschmelzen oder eigene Tabelle?</b> Und wo steht der Fremdschlüssel?</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="callout animated" style="margin-top:0;"><i class="fas fa-star"></i>Spezialfälle zum Knobeln:<br>• <b>follows</b>: Nutzer folgen Nutzern – was ist hier besonders? (n:m, aber <b>beide Seiten sind dieselbe Tabelle</b>!)<br>• <b>comments</b>: gehört zu einem User <b>und</b> einem Foto – wie viele Fremdschlüssel?<br>• Warum steht in <b>photos</b> kein username, sondern nur die user_id?</div>
+                    </div>
+                </div>
+                <p class="hint animated">Passend dazu: Arbeitsblatt <b>tabellenInstaHub</b> (Klassendiagramm, Assoziationen, relationales Schema für photos und tags entwerfen).</p>
+            </div>
+        </section>
+
+        <!-- FOLIE 9: Ausblick -->
+        <section class="slide cta-slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated">Damit ist der Grundstein gelegt!</h2>
+                <p class="animated">Fremdschlüssel verbinden unsere Tabellen – genau darauf bauen die <b>JOINs</b> auf.</p>
+                <ul class="check-list animated" style="max-width: 760px;">
+                    <li><i class="fas fa-check-circle"></i> Beziehungen mit Verben und Kardinalitäten beschreiben („Bilde Sätze!")</li>
+                    <li><i class="fas fa-check-circle"></i> 1:1, 1:n und n:m unterscheiden und in Tabellen umsetzen</li>
+                    <li><i class="fas fa-check-circle"></i> Verschmelzen: Fremdschlüssel richtig platzieren, NULL-Werte vermeiden</li>
+                </ul>
+                <div class="cta-buttons animated">
+                    <span class="cta-button primary"><i class="fas fa-link"></i> Weiter geht's mit: JOINs</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="navigation">
+        <button id="prev" aria-label="Zurück"><i class="fas fa-chevron-left"></i></button>
+        <span class="slide-counter">1 / 9</span>
+        <button id="next" aria-label="Vor"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script src="../animation.js"></script>
+    <script>
+        (function () {
+            const links = document.querySelectorAll('#sidebar a[data-slide]');
+            const slides = document.querySelectorAll('.slide');
+            function goTo(target) {
+                let cur = [...slides].findIndex(s => s.classList.contains('active'));
+                if (target === cur) return;
+                const dir = target > cur ? 'ArrowRight' : 'ArrowLeft';
+                const steps = Math.abs(target - cur);
+                let i = 0;
+                const fire = () => {
+                    if (i++ >= steps) return;
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: dir, bubbles: true }));
+                    setTimeout(fire, 90);
+                };
+                fire();
+            }
+            links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.slide); }));
+            const sync = () => {
+                const cur = [...slides].findIndex(s => s.classList.contains('active'));
+                links.forEach(a => a.classList.toggle('active', +a.dataset.slide === cur));
+            };
+            function fragGroups(slide) {
+                const frags = [...slide.querySelectorAll('.frag')];
+                const groups = new Map();
+                frags.forEach((f, i) => {
+                    const key = f.dataset.g || 'auto-' + i;
+                    if (!groups.has(key)) groups.set(key, []);
+                    groups.get(key).push(f);
+                });
+                return [...groups.values()];
+            }
+            function fragState() {
+                const slide = slides[[...slides].findIndex(s => s.classList.contains('active'))];
+                const groups = fragGroups(slide);
+                const next = groups.find(g => !g[0].classList.contains('on'));
+                return { groups, next };
+            }
+            function showNext() {
+                const { next } = fragState();
+                if (next) next.forEach(f => f.classList.add('on'));
+            }
+            document.addEventListener('keydown', (e) => {
+                if (!e.isTrusted) return;
+                if (['ArrowRight', 'ArrowLeft', ' ', 'Enter', 'Home', 'End'].includes(e.key) === false) return;
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                    const { next } = fragState();
+                    if (next) { showNext(); e.stopImmediatePropagation(); e.preventDefault(); }
+                }
+            }, true);
+            document.querySelector('.navigation').addEventListener('click', (e) => {
+                if (!(e.target.closest('#next'))) return;
+                const { next } = fragState();
+                if (next) { showNext(); e.stopPropagation(); }
+            }, true);
+            const mo = new MutationObserver(() => {
+                sync();
+                slides.forEach(s => { if (!s.classList.contains('active')) s.querySelectorAll('.frag').forEach(f => f.classList.remove('on')); });
+            });
+            slides.forEach(s => mo.observe(s, { attributes: true, attributeFilter: ['class'] }));
+            sync();
+        })();
+    </script>
+</body>
+</html>

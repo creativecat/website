@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOINs mit InstaHub</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #1b1e46;
+            --bg-darker: #12142f;
+            --bg-card: rgba(255,255,255,0.07);
+            --text-muted: #b9c1e6;
+            --border-color: rgba(255,255,255,0.22);
+        }
+        * { font-variant-ligatures: none; }
+        .slide p, .slide li, .column-item p, .hint { color: #fff; }
+        .hint { font-size: 0.92rem; opacity: .92; }
+
+        .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 232px; background: rgba(10,10,35,0.82); backdrop-filter: blur(14px); border-right: 1px solid var(--border-color); padding: 18px 0; z-index: 50; overflow-y: auto; }
+        .sidebar .brand { font-weight: 700; font-size: .95rem; color: #fff; padding: 4px 20px 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 10px; }
+        .sidebar .brand i { color: #7c6cf0; margin-right: 7px; }
+        .sidebar a { display: flex; align-items: center; gap: 9px; padding: 8px 20px; color: var(--text-muted); text-decoration: none; font-size: .82rem; transition: all .15s; border-left: 3px solid transparent; }
+        .sidebar a:hover { color: #fff; background: rgba(255,255,255,.05); }
+        .sidebar a.active { color: #fff; background: linear-gradient(90deg, rgba(124,108,240,.28), transparent); border-left-color: #7c6cf0; }
+        .sidebar a .n { display: inline-flex; width: 22px; height: 22px; border-radius: 7px; background: rgba(255,255,255,.09); align-items: center; justify-content: center; font-size: .68rem; font-weight: 600; }
+        .sidebar a.active .n { background: linear-gradient(135deg, #7c6cf0, #4f8cff); color: #fff; }
+        .presentation-container { margin-left: 232px; }
+
+        .cols2 { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: start; margin-top: 10px; }
+        .frag { opacity: 0; transform: translateY(16px); transition: all .45s ease; pointer-events: none; }
+        .frag.on { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .callout { background: linear-gradient(135deg, rgba(124,108,240,.22), rgba(79,140,255,.14)); border: 1px solid rgba(124,108,240,.5); border-radius: 14px; padding: 14px 20px; margin: 12px 0; color: #fff; font-size: .9rem; }
+        .callout i { color: #ffd93d; margin-right: 8px; }
+        .callout.warn { background: linear-gradient(135deg, rgba(255,95,87,.2), rgba(255,159,107,.12)); border-color: rgba(255,95,87,.55); }
+        .callout.warn i { color: #ff5f57; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+        .chip { background: rgba(255,255,255,.08); border: 1px solid var(--border-color); border-radius: 999px; padding: 7px 16px; font-size: .84rem; color: #fff; }
+        .chip b { color: #ffd93d; }
+        .chip code { font-family: 'JetBrains Mono', monospace; color: #9ff3ff; }
+
+        .code-window { background: #0d0f24; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; box-shadow: 0 18px 45px rgba(0,0,0,.45); overflow: hidden; margin: 18px 0; text-align: left; }
+        .code-head { display: flex; align-items: center; gap: 8px; padding: 11px 16px; background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.1); }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+        .code-title { margin-left: 10px; color: var(--text-muted); font-size: .8rem; font-family: 'JetBrains Mono', monospace; }
+        .code-window pre { margin: 0; padding: 16px 22px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; line-height: 1.6; color: #e8ebff; }
+        .kw { color: #c792ea; font-weight: 600; } .fn { color: #82aaff; } .cm { color: #7a83b8; font-style: italic; } .st { color: #c3e88d; } .nm { color: #f78c6c; }
+
+        .step-card { background: rgba(255,255,255,.06); border: 1px solid var(--border-color); border-left: 5px solid #7c6cf0; border-radius: 12px; padding: 13px 20px; margin-bottom: 12px; text-align: left; }
+        .step-card h3 { font-size: 1.02rem; margin: 0 0 5px; color: #fff; }
+        .step-card p { font-size: .88rem; margin: 0; color: #fff; }
+        .step-card h3 code, .step-card p code, .callout code { font-family: 'JetBrains Mono', monospace; background: rgba(255,255,255,.1); padding: 1px 7px; border-radius: 6px; color: #9ff3ff; font-size: .88em; }
+
+        .mini-tables { display: flex; gap: 16px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
+        .mini-card .cap { text-align: center; font-size: .8rem; font-weight: 600; color: #ffd93d; margin-bottom: 4px; }
+        table.mini { border-collapse: collapse; font-size: .74rem; background: rgba(255,255,255,.05); border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; }
+        table.mini th { background: linear-gradient(135deg, #7c6cf0, #4f8cff); color: #fff; padding: 5px 11px; text-align: left; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+        table.mini td { padding: 4px 11px; color: #eef; border-bottom: 1px solid rgba(255,255,255,.08); font-family: 'JetBrains Mono', monospace; }
+        table.mini tr:nth-child(even) td { background: rgba(255,255,255,.03); }
+        td.fk, th.fk { color: #9ff3ff; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="brand"><i class="fas fa-table-cells-large"></i>JOINs</div>
+        <a data-slide="0" class="active"><span class="n">1</span>Titel</a>
+        <a data-slide="1"><span class="n">2</span>Warum JOINs?</a>
+        <a data-slide="2"><span class="n">3</span>Der erste Verbund</a>
+        <a data-slide="3"><span class="n">4</span>Das Kreuzprodukt!</a>
+        <a data-slide="4"><span class="n">5</span>INNER JOIN</a>
+        <a data-slide="5"><span class="n">6</span>Merksatz: über den FK</a>
+        <a data-slide="6"><span class="n">7</span>Übung: comments</a>
+        <a data-slide="7"><span class="n">8</span>Kombiniert: Top 10</a>
+        <a data-slide="8"><span class="n">9</span>Self-Join: follows</a>
+        <a data-slide="9"><span class="n">10</span>Unterabfragen</a>
+        <a data-slide="10"><span class="n">11</span>Merkzettel</a>
+    </nav>
+
+    <div class="presentation-container">
+
+        <!-- FOLIE 1: Titel -->
+        <section class="slide active gradient-slide">
+            <div class="slide-content">
+                <h1 class="gradient-text animated">JOINs</h1>
+                <p class="subtitle animated">Daten aus mehreren Tabellen verbinden, mit InstaHub</p>
+                <p class="author animated">Matthias Glienke · Informatik 10 · LB1</p>
+                <div class="date animated">Winter 2026/27</div>
+                <div class="decorative-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 2: Warum JOINs -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-circle-question"></i> Warum überhaupt JOINs?</h2>
+                <div class="cols2">
+                    <div>
+                        <div class="callout animated"><i class="fas fa-bullseye"></i>Aufgabe: „Zeige alle <b>Fotos von samina369</b> mit ihrer <b>Email-Adresse</b>!"</div>
+                        <div class="mini-tables animated">
+                            <div class="mini-card">
+                                <div class="cap">photos</div>
+                                <table class="mini">
+                                    <tr><th>id</th><th class="fk">user_id</th><th>description</th></tr>
+                                    <tr><td>1201</td><td class="fk">?</td><td>#sonne</td></tr>
+                                    <tr><td>1205</td><td class="fk">?</td><td>#strand</td></tr>
+                                </table>
+                            </div>
+                            <div class="mini-card">
+                                <div class="cap">users</div>
+                                <table class="mini">
+                                    <tr><th>id</th><th>username</th><th>email</th></tr>
+                                    <tr><td>7</td><td>samina369</td><td>samina@…</td></tr>
+                                    <tr><td>42</td><td>leon34</td><td>leon@…</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p class="hint animated" style="margin-top:10px;">In <code style="color:#9ff3ff;">photos</code> steht kein Username, keine Email – nur die <code style="color:#9ff3ff;">user_id</code>. Eine Tabelle reicht nicht!</p>
+                    </div>
+                    <div>
+                        <div class="step-card animated">
+                            <h3>Das Problem</h3>
+                            <p>Gut, dass wir sauber modelliert haben: keine Daten doppelt! Aber wie kommen wir jetzt an die <b>Email</b> des Fotos-Owners?</p>
+                        </div>
+                        <div class="step-card animated" style="border-left-color:#28c840;">
+                            <h3>Die Lösung</h3>
+                            <p>Tabellen über den <b>Fremdschlüssel</b> verbinden: <code>photos.user_id = users.id</code>. Das nennt man <b>JOIN</b> (engl. „vereinigen, verbinden").</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 3: Erster Verbund -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-handshake"></i> Der erste Verbund</h2>
+                <div class="code-window animated">
+                    <div class="code-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-title">sql – Verbund zweier Tabellen</span></div>
+                    <pre><span class="kw">SELECT</span> <span class="fn">*</span>
+<span class="kw">FROM</span> users, photos
+<span class="kw">WHERE</span> photos.user_id = users.id;</pre>
+                </div>
+                <div class="chip-row animated">
+                    <span class="chip"><b>FROM</b> mit <b>zwei</b> Tabellen (mit Komma)</span>
+                    <span class="chip">In der <b>WHERE</b>-Klausel werden die Tabellen <b>verknüpft</b></span>
+                </div>
+                <div class="callout animated"><i class="fas fa-lightbulb"></i>Der Trick: <code>photos.user_id</code> (Fremdschlüssel) wird mit <code>users.id</code> (Primärschlüssel) gleichgesetzt. So finden sich die zusammengehörigen Zeilen.</div>
+                <div class="frag" data-g="1">
+                    <div class="mini-tables">
+                        <div class="mini-card">
+                            <div class="cap">Ergebnis: eine große Tabelle</div>
+                            <table class="mini">
+                                <tr><th>users.id</th><th>username</th><th>email</th><th>photos.id</th><th>description</th></tr>
+                                <tr><td>7</td><td>samina369</td><td>samina@…</td><td>1201</td><td>#sonne</td></tr>
+                                <tr><td>7</td><td>samina369</td><td>samina@…</td><td>1205</td><td>#strand</td></tr>
+                                <tr><td>42</td><td>leon34</td><td>leon@…</td><td>1342</td><td>#katzen</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 4: Kreuzprodukt -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-triangle-exclamation"></i> Vorsicht: Das Kreuzprodukt!</h2>
+                <div class="code-window animated">
+                    <div class="code-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-title">sql – OHNE Verknüpfung in WHERE</span></div>
+                    <pre><span class="kw">SELECT</span> <span class="fn">*</span>
+<span class="kw">FROM</span> users, photos;   <span class="cm">-- jede Zeile mit jeder kombiniert!</span></pre>
+                </div>
+                <div class="cols2">
+                    <div>
+                        <div class="callout warn animated"><i class="fas fa-bomb"></i>Ohne die WHERE-Bedingung entsteht das <b>Kreuzprodukt</b>: <b>jede</b> Nutzerzeile wird mit <b>jeder</b> Foto-Zeile kombiniert – 3 Nutzer × 3 Fotos = <b>9 unsinnige Zeilen</b>, z.B. „Fotos von leon34", die gar nicht seine sind!</div>
+                    </div>
+                    <div>
+                        <div class="mini-tables animated">
+                            <div class="mini-card">
+                                <div class="cap">Kreuzprodukt (Ausschnitt)</div>
+                                <table class="mini">
+                                    <tr><th>username</th><th>photo_id</th><th>passt?</th></tr>
+                                    <tr><td>samina369</td><td>1201</td><td style="color:#28c840;">✓</td></tr>
+                                    <tr><td>samina369</td><td>1342</td><td style="color:#ff5f57;">✗</td></tr>
+                                    <tr><td>leon34</td><td>1201</td><td style="color:#ff5f57;">✗</td></tr>
+                                    <tr><td>leon34</td><td>1342</td><td style="color:#28c840;">✓</td></tr>
+                                    <tr><td colspan="3" style="text-align:center;">…</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="callout animated"><i class="fas fa-shield-halved"></i><b>Merke:</b> Sobald mehrere Tabellen in <code>FROM</code> stehen, <b>muss</b> die WHERE-Klausel sie vernünftig verknüpfen – sonst liefert die Abfrage Müll.</div>
+            </div>
+        </section>
+
+        <!-- FOLIE 5: INNER JOIN -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-code-merge"></i> Die saubere Schreibweise: INNER JOIN</h2>
+                <div class="code-window animated">
+                    <div class="code-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-title">sql – dieselbe Abfrage mit INNER JOIN</span></div>
+                    <pre><span class="kw">SELECT</span> users.username, users.email, photos.description
+<span class="kw">FROM</span> photos
+<span class="kw">INNER JOIN</span> users <span class="kw">ON</span> photos.user_id = users.id;</pre>
+                </div>
+                <div class="chip-row animated">
+                    <span class="chip"><b>INNER JOIN</b> … sagt explicit: „verbinde!"</span>
+                    <span class="chip"><b>ON</b> … hier steht die Verknüpfungsbedingung</span>
+                    <span class="chip">Extra-Filter kommen danach in <b>WHERE</b></span>
+                </div>
+                <div class="code-window frag" data-g="1">
+                    <div class="code-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-title">sql – mit zusätzlichem Filter (unsere Aufgabe von eben!)</span></div>
+                    <pre><span class="kw">SELECT</span> photos.description, users.email
+<span class="kw">FROM</span> photos
+<span class="kw">INNER JOIN</span> users <span class="kw">ON</span> photos.user_id = users.id
+<span class="kw">WHERE</span> users.username = <span class="st">'samina369'</span>;</pre>
+                </div>
+                <div class="callout frag" data-g="2"><i class="fas fa-scale-balanced"></i>Beide Schreibweisen (Komma im FROM oder <code>INNER JOIN ... ON</code>) liefern <b>genau dasselbe Ergebnis</b>. Die JOIN-Schreibweise ist klarer und wird im Professional-Umfeld bevorzugt.</div>
+            </div>
+        </section>
+
+        <!-- FOLIE 6: Merksatz FK -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-key"></i> Merksatz: JOIN immer über den Fremdschlüssel</h2>
+                <div class="step-card animated">
+                    <h3><i class="fas fa-1" style="color:#ffd93d;"></i> Fremdschlüssel finden</h3>
+                    <p>Welche Tabelle hat eine Spalte, die auf eine andere zeigt? Z.B. <code>comments.user_id</code> und <code>comments.photo_id</code>.</p>
+                </div>
+                <div class="step-card animated" style="border-left-color:#28c840;">
+                    <h3><i class="fas fa-2" style="color:#ffd93d;"></i> Mit Primärschlüssel verbinden</h3>
+                    <p>Der Fremdschlüssel wird in <code>ON</code> mit dem Primärschlüssel der Zieltabelle gleichgesetzt: <code>comments.user_id = users.id</code>.</p>
+                </div>
+                <div class="step-card animated" style="border-left-color:#ff9f6b;">
+                    <h3><i class="fas fa-3" style="color:#ffd93d;"></i> Ggf. mehrfach JOINen</h3>
+                    <p>Hat eine Tabelle zwei Fremdschlüssel (wie <code>comments</code>), kann sie mit <b>zwei</b> Tabellen verbunden werden – einfach zwei <code>INNER JOIN</code> hintereinander.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 7: Übung comments -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-flask"></i> Übung: Wer hat was kommentiert?</h2>
+                <div class="callout animated"><i class="fas fa-bullseye"></i>Deine Aufgabe: Liste alle Kommentare mit <b>username</b> des Kommentarschreibers und der <b>Bildbeschreibung</b> des Fotos!</div>
+                <div class="cols2">
+                    <div>
+                        <div class="code-window animated" style="margin-top:6px;">
+                            <div class="code-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-title">sql – dein Entwurf?</span></div>
+                            <pre><span class="cm">-- Tipp: comments hat ZWEI Fremdschlüssel:
+-- user_id  → users.id
+-- photo_id → photos.id</span>
+<span class="kw">SELECT</span> <span class="fn">?</span>
+<span class="kw">FROM</span> comments
+…</pre>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="code-window frag" data-g="1">
+                            <div class="code-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-title">sql – eine mögliche Lösung</span></div>
+                            <pre><span class="kw">SELECT</span> users.username, comments.body, photos.description
+<span class="kw">FROM</span> comments
+<span class="kw">INNER JOIN</span> users <span class="kw">ON</span> comments.user_id = users.id
+<span class="kw">INNER JOIN</span> photos <span class="kw">ON</span> comments.photo_id = photos.id;</pre>
+                        </div>
+                        <p class="hint frag" data-g="1">Probiere sie in deinem Hub aus – und ergänze dann z.B. <code style="color:#9ff3ff;">ORDER BY users.username</code>!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOLIE 8: Kombiniert Top 10 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-ranking-star"></i> Alles kombiniert: Die Top-10-Fotos</h2>
+                <div class="callout animated"><i class="fas fa-bullseye"></i>Die 10 beliebtesten Fotos: Beschreibung, Besitzer und Anzahl der Likes – absteigend sortiert.</div>
+                <div class="code-window animated">
+                    <div class="code-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-title">sql – JOIN + GROUP BY + ORDER BY + LIMIT</span></div>
+                    <pre><span class="kw">SELECT</span> photos.description, users.username, <span class="fn">COUNT</span>(likes.id) <span class="kw">AS</span> likes
+<span class="kw">FROM</span> photos
+<span class="kw">INNER JOIN</span> users <span class="kw">ON</span> photos.user_id = users.id
+<span class="kw">INNER JOIN</span> likes <span class="kw">ON</span> likes.photo_id = photos.id
+<span class="kw">GROUP BY</span> photos.id
+<span class="kw">ORDER BY</span> likes <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 10;</pre>
+                </div>
+                <div class="chip-row animated">
+                    <span class="chip"><b>2 JOINs</b> in einer Abfrage – die n:m-Tabelle <code>likes</code> ist der „Kleister"</span>
+                    <span class="chip"><b>GROUP BY photos.id</b> fasst alle Likes pro Foto zusammen</span>
+                    <span class="chip"><b>ORDER BY … DESC + LIMIT</b> schneidet die Top 10 heraus</span>
+                </div>
+                <p class="hint animated">Hier siehst du: JOINs machen erst <b>richtige</b> Auswertungen möglich – genau solche Dashboards zeigen wir als Admins von InstaHub!</p>
+            </div>
+        </section>
+
+        <!-- FOLIE 9: Self-Join follows -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-people-arrows"></i> Der Spezialfall: Self-Join bei follows</h2>
+                <div class="mini-tables animated">
+                    <div class="mini-card">
+                        <div class="cap">follows</div>
+                        <table class="mini">
+                            <tr><th class="fk">follower_id</th><th class="fk">following_id</th></tr>
+                            <tr><td>7</td><td>42</td></tr>
+                            <tr><td>88</td><td>7</td></tr>
+                            <tr><td>88</td><td>42</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <p class="hint animated" style="margin-top:8px;">Beide Fremdschlüssel zeigen auf <b>users.id</b> – samina369 folgt leon34, maja217 folgt samina369 … Eine Tabelle wird mit <b>sich selbst</b> verbunden!</p>
+                <div class="code-window frag" data-g="1">
+                    <div class="code-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-title">sql – Self-Join mit Alias-Namen</span></div>
+                    <pre><span class="kw">SELECT</span> <span class="nm">f.</span>username <span class="kw">AS</span> folgt, <span class="nm">g.</span>username <span class="kw">AS</span> abonnent
+<span class="kw">FROM</span> follows
+<span class="kw">INNER JOIN</span> users <span class="kw">AS</span> <span class="nm">f</span> <span class="kw">ON</span> follows.following_id = <span class="nm">f.</span>id
+<span class="kw">INNER JOIN</span> users <span class="kw">AS</span> <span class="nm">g</span> <span class="kw">ON</span> follows.follower_id = <span class="nm">g.</span>id;</pre>
+                </div>
+                <div class="callout frag" data-g="2"><i class="fas fa-wand-magic-sparkles"></i>Mit <code>AS</code> bekommen die beiden Kopien von users eigene <b>Alias-Namen</b> (<code>f</code> und <code>g</code>). So weiß SQL, welche „Kopie" gemeint ist. <b>Folge-Daten wie „Follower-Zahl pro User" werten wir genau so aus!</b></div>
+            </div>
+        </section>
+
+        <!-- FOLIE 10: Unterabfragen -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-magnifying-glass"></i> Alternative: Unterabfragen</h2>
+                <div class="callout animated"><i class="fas fa-bullseye"></i>Manchmal braucht man keine Zeilen der zweiten Tabelle, sondern nur einen <b>Wert</b> – z.B. die id von samina369.</div>
+                <div class="code-window animated">
+                    <div class="code-head"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-title">sql – eine Abfrage in der Abfrage</span></div>
+                    <pre><span class="kw">SELECT</span> <span class="fn">*</span>
+<span class="kw">FROM</span> photos
+<span class="kw">WHERE</span> user_id = (<span class="kw">SELECT</span> id <span class="kw">FROM</span> users <span class="kw">WHERE</span> username = <span class="st">'samina369'</span>);</pre>
+                </div>
+                <div class="chip-row animated">
+                    <span class="chip">Die <b>innere Abfrage</b> läuft zuerst und liefert <b>eine id</b></span>
+                    <span class="chip">Die <b>äußere Abfrage</b> nutzt das Ergebnis wie einen normalen Wert</span>
+                    <span class="chip">Klammern <b>nicht vergessen</b>!</span>
+                </div>
+                <div class="callout animated"><i class="fas fa-scale-balanced"></i><b>JOIN oder Unterabfrage?</b> Brauchst du Spalten aus der anderen Tabelle (z.B. die Email), nimm einen JOIN. Brauchst du nur einen Wert zum Filtern, reicht oft die Unterabfrage.</div>
+            </div>
+        </section>
+
+        <!-- FOLIE 11: Merkzettel -->
+        <section class="slide cta-slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated">JOINs – dein Merkzettel</h2>
+                <ul class="check-list animated" style="max-width: 820px; text-align:left;">
+                    <li><i class="fas fa-check-circle"></i> <b>Warum?</b> Eine Tabelle reicht nicht – Spalten aus mehreren Tabellen kombinieren</li>
+                    <li><i class="fas fa-check-circle"></i> <b>Womit?</b> Immer über den <b>Fremdschlüssel</b>: <code style="color:#9ff3ff;">photos.user_id = users.id</code></li>
+                    <li><i class="fas fa-check-circle"></i> <b>Wie?</b> <code style="color:#9ff3ff;">FROM a, b WHERE …</code> oder sauber: <code style="color:#9ff3ff;">INNER JOIN … ON …</code></li>
+                    <li><i class="fas fa-check-circle"></i> <b>Ohne Verknüpfung?</b> Kreuzprodukt – Müll!</li>
+                    <li><i class="fas fa-check-circle"></i> <b>Spezialfälle:</b> zwei JOINs (comments), Self-Join mit Alias (follows), Unterabfrage für einzelne Werte</li>
+                </ul>
+                <div class="cta-buttons animated">
+                    <span class="cta-button primary"><i class="fas fa-laptop-code"></i> Jetzt üben: Arbeitsblätter verbundInstaHub 01 + 02</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="navigation">
+        <button id="prev" aria-label="Zurück"><i class="fas fa-chevron-left"></i></button>
+        <span class="slide-counter">1 / 11</span>
+        <button id="next" aria-label="Vor"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script src="../animation.js"></script>
+    <script>
+        (function () {
+            const links = document.querySelectorAll('#sidebar a[data-slide]');
+            const slides = document.querySelectorAll('.slide');
+            function goTo(target) {
+                let cur = [...slides].findIndex(s => s.classList.contains('active'));
+                if (target === cur) return;
+                const dir = target > cur ? 'ArrowRight' : 'ArrowLeft';
+                const steps = Math.abs(target - cur);
+                let i = 0;
+                const fire = () => {
+                    if (i++ >= steps) return;
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: dir, bubbles: true }));
+                    setTimeout(fire, 90);
+                };
+                fire();
+            }
+            links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.slide); }));
+            const sync = () => {
+                const cur = [...slides].findIndex(s => s.classList.contains('active'));
+                links.forEach(a => a.classList.toggle('active', +a.dataset.slide === cur));
+            };
+            function fragGroups(slide) {
+                const frags = [...slide.querySelectorAll('.frag')];
+                const groups = new Map();
+                frags.forEach((f, i) => {
+                    const key = f.dataset.g || 'auto-' + i;
+                    if (!groups.has(key)) groups.set(key, []);
+                    groups.get(key).push(f);
+                });
+                return [...groups.values()];
+            }
+            function fragState() {
+                const slide = slides[[...slides].findIndex(s => s.classList.contains('active'))];
+                const groups = fragGroups(slide);
+                const next = groups.find(g => !g[0].classList.contains('on'));
+                return { groups, next };
+            }
+            function showNext() {
+                const { next } = fragState();
+                if (next) next.forEach(f => f.classList.add('on'));
+            }
+            document.addEventListener('keydown', (e) => {
+                if (!e.isTrusted) return;
+                if (['ArrowRight', 'ArrowLeft', ' ', 'Enter', 'Home', 'End'].includes(e.key) === false) return;
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                    const { next } = fragState();
+                    if (next) { showNext(); e.stopImmediatePropagation(); e.preventDefault(); }
+                }
+            }, true);
+            document.querySelector('.navigation').addEventListener('click', (e) => {
+                if (!(e.target.closest('#next'))) return;
+                const { next } = fragState();
+                if (next) { showNext(); e.stopPropagation(); }
+            }, true);
+            const mo = new MutationObserver(() => {
+                sync();
+                slides.forEach(s => { if (!s.classList.contains('active')) s.querySelectorAll('.frag').forEach(f => f.classList.remove('on')); });
+            });
+            slides.forEach(s => mo.observe(s, { attributes: true, attributeFilter: ['class'] }));
+            sync();
+        })();
+    </script>
+</body>
+</html>
