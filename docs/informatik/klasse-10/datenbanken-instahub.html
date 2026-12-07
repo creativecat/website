@@ -145,13 +145,13 @@
         <section class="slide">
             <div class="slide-content">
                 <h2 class="gradient-text animated"><i class="fas fa-rotate-left"></i> Was ihr mitbringt – und was dazukommt</h2>
-                <p class="hint animated" style="margin-top: -4px;">Heute frischen wir die Grundlagen aus der <b>9. Klasse</b> auf und legt eure eigenen Hubs an. Was in <b>Gold</b> steht, kommt in den nächsten Wochen neu dazu.</p>
+                <p class="hint animated" style="margin-top: -4px;">Heute frischen wir die Grundlagen aus der <b>9. Klasse</b> auf und legt eure eigenen Hubs an. Was in <b>Gold</b> steht, kommt in den nächsten Wochen neu dazu: Klassendiagramm, Kardinalitäten und JOINs – später auch <b>INSERT, UPDATE und DELETE</b>, <b>Datenschutz</b> und die <b>Macht verknüpfter Daten</b>.</p>
                 <div class="four-column-grid">
                     <div class="column-item animated">
-                        <div class="badge badge-mix">9. Klasse + NEU</div>
+                        <div class="badge badge-10">NEU in der 10. Klasse</div>
                         <div class="column-icon"><i class="fas fa-project-diagram"></i></div>
                         <h3>Modellieren</h3>
-                        <p>Klassenkarten und Primärschlüssel kennt ihr – <b>neu:</b> Das <b>Klassendiagramm</b> bringt einzelne Tabellen in Beziehung</p>
+                        <p>Klassenkarten und Primärschlüssel habt ihr – <b>neu:</b> Das <b>Klassendiagramm</b> bringt einzelne Tabellen in Beziehung</p>
                     </div>
                     <div class="column-item animated">
                         <div class="badge badge-9">9. Klasse</div>
@@ -174,7 +174,7 @@
                 </div>
             </div>
             <aside class="mod-notes">
-                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Mitgebracht &amp; neu</h4>                <p><b>Wichtig betonen:</b> Kardinalitäten/Beziehungen sind <b>völlig neu</b> – keine Vertiefung! In der 9. Klasse gab es nur <b>Klassenkarten</b> zu einzelnen Klassen; daraus wird jetzt ein <b>Klassendiagramm</b> mit mehreren Klassen.</p>                <p>Begriffe kurz abfragen lassen: <b>Klasse, Attribut, Tabelle, Primärschlüssel</b>. Später neu: <b>Kardinalität, JOIN, Redundanz, Anomalie</b>.</p>                <p class="tip">Gold-Badge-Folie: nur die goldene Karte ist heute „Ausblick", alles andere ist Auffrischung. AB bleibt hier noch zu!</p>
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Mitgebracht &amp; neu</h4>                <p><b>Wichtig betonen:</b> Kardinalitäten/Beziehungen sind <b>völlig neu</b> – keine Vertiefung! In der 9. Klasse gab es nur <b>Klassenkarten</b> zu einzelnen Klassen; daraus wird jetzt ein <b>Klassendiagramm</b> mit mehreren Klassen.</p>                <p>Begriffe kurz abfragen lassen: <b>Klasse, Attribut, Tabelle, Primärschlüssel</b>. Später neu: <b>Kardinalität, JOIN, Redundanz, Anomalie, INSERT/UPDATE/DELETE, Datenschutz, ER-Modell</b>.</p>                <p class="tip">Gold-Badge-Folie: die goldenen Karten sind heute „Ausblick", alles andere ist Auffrischung. AB bleibt hier noch zu!</p>
             </aside></section>
 
         <!-- FOLIE 3: Eigener Hub & Rollen -->
@@ -193,20 +193,6 @@
                     </div>
                     <div>
                         <div class="callout"><i class="fas fa-shield-halved"></i><b>Wichtig – eigenes Passwort!</b> Dein Hub ist eine echte Web-App im offenen Internet. InstaHub speichert Passwörter zwar <b>verschlüsselt</b> – aber Verschlüsselung allein schützt nicht: Mit <b>Brute-Force-Angriffen</b>, die heute auch <b>KI-gestützt</b> und damit deutlich schneller und cleverer schwache Passwörter knacken, sind kurze oder woanders genutzte Passwörter ein Risiko. Nutze deshalb ein <b>langes</b> Passwort, das du <b>nirgends sonst</b> verwendest.</div>
-                        <div class="role-mini animated">
-                            <span class="ic"><i class="fas fa-crown"></i></span>
-                            <div>
-                                <h3>admin</h3>
-                                <p>In deinem eigenen Hub bist du das – mit vollem Zugriff, inklusive SQL-Fenster.</p>
-                            </div>
-                        </div>
-                        <div class="role-mini animated">
-                            <span class="ic"><i class="fas fa-user"></i></span>
-                            <div>
-                                <h3>user</h3>
-                                <p>Fotos hochladen, liken, kommentieren, folgen – wie gewohnt.</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -554,7 +540,7 @@
                 + '.hint .mono { font-family: JetBrains Mono, monospace; color: #9ff3ff; }'
                 + '</style></head><body>'
                 + '<header><div><span class="badge">MODERATOR</span><span id="deck"></span></div><div id="clock"></div></header>'
-                + '<div class="meta"><span class="count" id="count"></span><span class="frags" id="frags"></span><span class="timer"><span id="timer">00:00</span><button id="tPause">Pause</button><button id="tReset">Reset</button></span></div>'
+                + '<div class="meta"><span class="count" id="count"></span><span class="frags" id="frags"></span><span class="timer"><span id="timer">00:00</span><button id="tPause">Pause</button><button id="tReset">Reset</button><button id="fsMinus" title="Schrift kleiner">&minus;A</button><button id="fsPlus" title="Schrift gr&ouml;&szlig;er">A+</button></span></div>'
                 + '<div class="title" id="title"></div>'
                 + '<div class="controls"><button id="prev">&#9664; Zur&uuml;ck</button><button id="next">Vor &#9654;</button></div>'
                 + '<div class="notes" id="notes"></div>'
@@ -572,6 +558,12 @@
                 + '}, 500);'
                 + '$("tPause").onclick = function () { tOn = !tOn; this.textContent = tOn ? "Pause" : "Weiter"; };'
                 + '$("tReset").onclick = function () { elapsed = 0; tLast = Date.now(); $("timer").textContent = "00:00"; };'
+                + 'var fs = 100;'
+                + 'try { fs = parseInt(localStorage.getItem("modFs"), 10) || 100; } catch (err) {}'
+                + 'function applyFs() { document.documentElement.style.fontSize = (fs / 100 * 16) + "px"; try { localStorage.setItem("modFs", String(fs)); } catch (err) {} }'
+                + '$("fsMinus").onclick = function () { fs = Math.max(60, fs - 10); applyFs(); };'
+                + '$("fsPlus").onclick = function () { fs = Math.min(200, fs + 10); applyFs(); };'
+                + 'applyFs();'
                 + '$("prev").onclick = function () { send({ cmd: "prev" }); };'
                 + '$("next").onclick = function () { send({ cmd: "next" }); };'
                 + 'document.addEventListener("keydown", function (e) {'
@@ -597,6 +589,7 @@
                 + '}'
                 + 'window.addEventListener("message", function (e) { if (e.data && e.data.state) render(e.data.state); });'
                 + 'send({ cmd: "hello" });'
+                + 'setInterval(function () { send({ cmd: "hello" }); }, 2000);'
                 + '<\/script></body></html>';
             function modFire(key) { document.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true })); }
             function modState() {
@@ -625,8 +618,10 @@
                 setTimeout(postState, 700);
             }
             window.addEventListener('message', (e) => {
-                if (!modWin || e.source !== modWin) return;
                 const d = e.data || {};
+                if (!d.cmd) return;
+                if (!modWin || modWin.closed) modWin = e.source; // Wiederverbindung, z. B. nach Reload der Präsentation
+                if (e.source !== modWin) return;
                 if (d.cmd === 'next') { const { next } = fragState(); if (next) showNext(); else modFire('ArrowRight'); }
                 if (d.cmd === 'prev') modFire('ArrowLeft');
                 if (d.cmd === 'goto') goTo(+d.slide);
