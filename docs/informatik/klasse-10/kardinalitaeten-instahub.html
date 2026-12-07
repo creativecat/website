@@ -493,9 +493,131 @@
             }, true);
             const mo = new MutationObserver(() => {
                 sync();
+                if (window.__postState) window.__postState();
                 slides.forEach(s => { if (!s.classList.contains('active')) s.querySelectorAll('.frag').forEach(f => f.classList.remove('on')); });
             });
             slides.forEach(s => mo.observe(s, { attributes: true, attributeFilter: ['class'] }));
+
+            /* ===== Moderatoren-Fenster (Taste "M"): separates Fenster mit Notizen + Steuerung ===== */
+            let modWin = null;
+            const MOD_HTML = '<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Moderator</title>'
+                + '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">'
+                + '<style>'
+                + 'body { margin: 0; background: #12142f; color: #eef; font-family: Poppins, sans-serif; display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; }'
+                + 'header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.15); }'
+                + '.badge { background: linear-gradient(135deg, #7c6cf0, #4f8cff); color: #fff; font-size: .68rem; font-weight: 700; letter-spacing: 1px; border-radius: 999px; padding: 3px 10px; margin-right: 10px; }'
+                + '#deck { font-size: .82rem; color: #b9c1e6; }'
+                + '#clock { font-family: JetBrains Mono, monospace; font-size: .85rem; color: #ffd93d; }'
+                + '.meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 16px 4px; }'
+                + '.count { font-weight: 700; font-size: 1.0rem; }'
+                + '.frags { font-size: .8rem; color: #9ff3ff; }'
+                + '.timer { font-size: .82rem; color: #ffd93d; font-family: JetBrains Mono, monospace; display: flex; gap: 6px; align-items: center; }'
+                + '.timer button { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); color: #eef; border-radius: 8px; padding: 2px 8px; font-size: .7rem; cursor: pointer; font-family: Poppins, sans-serif; }'
+                + '.title { padding: 2px 16px 10px; font-size: .95rem; color: #b9c1e6; border-bottom: 1px solid rgba(255,255,255,.1); }'
+                + '.controls { display: flex; gap: 10px; padding: 12px 16px; }'
+                + '.controls button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: #fff; font-size: .95rem; font-weight: 600; cursor: pointer; font-family: Poppins, sans-serif; }'
+                + '.controls button:hover { background: rgba(124,108,240,.3); }'
+                + '.notes { flex: 1; overflow-y: auto; margin: 0 16px 10px; padding: 12px 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15); border-left: 4px solid #ffd93d; border-radius: 12px; font-size: .86rem; line-height: 1.5; }'
+                + '.notes h4 { margin: 0 0 6px; color: #ffd93d; font-size: .92rem; }'
+                + '.notes p { margin: 4px 0; color: #fff; }'
+                + '.notes ol { margin: 4px 0 0; padding-left: 20px; }'
+                + '.notes li { margin: 4px 0; color: #fff; }'
+                + '.notes b { color: #9ff3ff; }'
+                + '.notes .tip { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.2); color: #ffd93d; font-size: .8rem; }'
+                + '.notes .none { color: #7a83b8; font-style: italic; }'
+                + '.listhead { padding: 0 16px 6px; font-size: .72rem; font-weight: 700; letter-spacing: 1px; color: #7a83b8; text-transform: uppercase; }'
+                + '.list { max-height: 200px; overflow-y: auto; margin: 0 16px 14px; display: flex; flex-direction: column; gap: 5px; }'
+                + '.list button { display: block; width: 100%; text-align: left; padding: 7px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: #cdd4f5; font-size: .8rem; cursor: pointer; font-family: Poppins, sans-serif; }'
+                + '.list button b { display: inline-block; min-width: 20px; color: #9ff3ff; }'
+                + '.list button.cur { background: linear-gradient(90deg, rgba(124,108,240,.35), transparent); border-color: #7c6cf0; color: #fff; }'
+                + '.hint { padding: 0 16px 12px; font-size: .72rem; color: #7a83b8; }'
+                + '.hint .mono { font-family: JetBrains Mono, monospace; color: #9ff3ff; }'
+                + '</style></head><body>'
+                + '<header><div><span class="badge">MODERATOR</span><span id="deck"></span></div><div id="clock"></div></header>'
+                + '<div class="meta"><span class="count" id="count"></span><span class="frags" id="frags"></span><span class="timer"><span id="timer">00:00</span><button id="tPause">Pause</button><button id="tReset">Reset</button></span></div>'
+                + '<div class="title" id="title"></div>'
+                + '<div class="controls"><button id="prev">&#9664; Zur&uuml;ck</button><button id="next">Vor &#9654;</button></div>'
+                + '<div class="notes" id="notes"></div>'
+                + '<div class="listhead">Folie w&auml;hlen</div>'
+                + '<div class="list" id="list"></div>'
+                + '<div class="hint">Steuerung: Pfeiltasten hier oder im Pr&auml;sentationsfenster &middot; Fenster einfach schlie&szlig;en zum Beenden &middot; Taste <span class="mono">M</span> im Hauptfenster &ouml;ffnet es wieder.</div>'
+                + '<script>'
+                + 'var $ = function (id) { return document.getElementById(id); };'
+                + 'function send(m) { if (window.opener) window.opener.postMessage(m, "*"); }'
+                + 'var elapsed = 0, tOn = true, tLast = Date.now();'
+                + 'function fmt(ms) { var s = Math.floor(ms / 1000); var m = Math.floor(s / 60); s = s % 60; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }'
+                + 'setInterval(function () {'
+                + '  if (tOn) { elapsed += Date.now() - tLast; tLast = Date.now(); $("timer").textContent = fmt(elapsed); } else { tLast = Date.now(); }'
+                + '  var d = new Date(); $("clock").textContent = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes() + ":" + (d.getSeconds() < 10 ? "0" : "") + d.getSeconds();'
+                + '}, 500);'
+                + '$("tPause").onclick = function () { tOn = !tOn; this.textContent = tOn ? "Pause" : "Weiter"; };'
+                + '$("tReset").onclick = function () { elapsed = 0; tLast = Date.now(); $("timer").textContent = "00:00"; };'
+                + '$("prev").onclick = function () { send({ cmd: "prev" }); };'
+                + '$("next").onclick = function () { send({ cmd: "next" }); };'
+                + 'document.addEventListener("keydown", function (e) {'
+                + '  if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); send({ cmd: "next" }); }'
+                + '  if (e.key === "ArrowLeft") { e.preventDefault(); send({ cmd: "prev" }); }'
+                + '});'
+                + 'function render(s) {'
+                + '  $("deck").textContent = s.deck;'
+                + '  $("count").textContent = "Folie " + (s.slide + 1) + " / " + s.total;'
+                + '  $("title").textContent = s.title;'
+                + '  var dots = "";'
+                + '  for (var i = 0; i < s.fragTotal; i++) dots += i < s.shown ? "\u25CF" : "\u25CB";'
+                + '  $("frags").textContent = s.fragTotal ? "Schritte " + s.shown + "/" + s.fragTotal + "  " + dots : "";'
+                + '  $("notes").innerHTML = s.notes || "<p class=\'none\'>Keine Moderatoren-Notizen auf dieser Folie.</p>";'
+                + '  var list = $("list"); list.innerHTML = "";'
+                + '  s.titles.forEach(function (t, i) {'
+                + '    var b = document.createElement("button");'
+                + '    if (i === s.slide) b.className = "cur";'
+                + '    b.innerHTML = "<b>" + (i + 1) + "</b>" + t;'
+                + '    b.onclick = function () { send({ cmd: "goto", slide: i }); };'
+                + '    list.appendChild(b);'
+                + '  });'
+                + '}'
+                + 'window.addEventListener("message", function (e) { if (e.data && e.data.state) render(e.data.state); });'
+                + 'send({ cmd: "hello" });'
+                + '<\/script></body></html>';
+            function modFire(key) { document.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true })); }
+            function modState() {
+                const cur = [...slides].findIndex(s => s.classList.contains('active'));
+                const groups = fragGroups(slides[cur]);
+                const notes = slides[cur].querySelector('.mod-notes');
+                const t = (el) => (el && el.textContent ? el.textContent.trim() : '');
+                return {
+                    deck: document.title,
+                    slide: cur,
+                    total: slides.length,
+                    title: t(slides[cur].querySelector('h1, h2')),
+                    notes: notes ? notes.innerHTML : '',
+                    shown: groups.filter(g => g[0].classList.contains('on')).length,
+                    fragTotal: groups.length,
+                    titles: [...slides].map((s, i) => t(s.querySelector('h1, h2')) || ('Folie ' + (i + 1)))
+                };
+            }
+            function postState() { if (modWin && !modWin.closed) { try { modWin.postMessage({ state: modState() }, '*'); } catch (e) {} } }
+            window.__postState = postState;
+            function openMod() {
+                if (modWin && !modWin.closed) { modWin.focus(); postState(); return; }
+                const blob = new Blob([MOD_HTML], { type: 'text/html' });
+                modWin = window.open(URL.createObjectURL(blob), 'moderatorView', 'width=560,height=900');
+                if (!modWin) { alert('Das Moderatoren-Fenster wurde vom Browser blockiert. Bitte Pop-ups für diese Seite erlauben und erneut M drücken.'); return; }
+                setTimeout(postState, 700);
+            }
+            window.addEventListener('message', (e) => {
+                if (!modWin || e.source !== modWin) return;
+                const d = e.data || {};
+                if (d.cmd === 'next') { const { next } = fragState(); if (next) showNext(); else modFire('ArrowRight'); }
+                if (d.cmd === 'prev') modFire('ArrowLeft');
+                if (d.cmd === 'goto') goTo(+d.slide);
+                if (d.cmd === 'hello') postState();
+                setTimeout(postState, 200);
+            });
+            document.addEventListener('keydown', (e) => {
+                if (!e.isTrusted) return;
+                if (e.key === 'm' || e.key === 'M') { e.preventDefault(); openMod(); }
+            });
+
             sync();
         })();
     </script>
