@@ -54,6 +54,8 @@
         .chip code { font-family: 'JetBrains Mono', monospace; color: #9ff3ff; }
         .callout { background: linear-gradient(135deg, rgba(124,108,240,.22), rgba(79,140,255,.14)); border: 1px solid rgba(124,108,240,.5); border-radius: 14px; padding: 15px 20px; margin: 16px 0; color: #fff; font-size: .92rem; }
         .callout i { color: #ffd93d; margin-right: 8px; }
+        .callout.ok { background: linear-gradient(135deg, rgba(40,200,64,.2), rgba(79,140,255,.12)); border-color: rgba(40,200,64,.55); }
+        .callout.ok i { color: #28c840; }
 
         /* === Zwei-Spalten-Grid === */
         .cols2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; align-items: start; margin-top: 10px; }
@@ -430,10 +432,14 @@
                     <span class="cta-button primary"><i class="fas fa-right-to-bracket"></i> admin.instahub.org/hubs/create</span>
                     <span class="cta-button secondary"><i class="fas fa-user-tie"></i> Dein Lehrer: Mathlet</span>
                 </div>
+                <div class="callout ok animated" style="max-width: 720px; margin: 18px auto 0; text-align: left;">
+                    <i class="fas fa-book-bookmark"></i><b>Nachschlagen ausdrücklich erlaubt!</b> Euer <b>Spickzettel SQL</b> aus der 9. Klasse liegt im <b>Klassennotizbuch</b> in OneNote – SELECT bis HAVING, LIKE, IS NULL und alle Aggregatfunktionen auf zwei Seiten. Haltet ihn beim Üben bereit!
+                </div>
             </div>
             <aside class="mod-notes">
                 <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · AB Teil A – komplette Musterlösung</h4>
                 <p>Vor dem Start von Teil B: Lücken zusammen vergleichen!</p>
+                <p class="tip">Spickzettel SQL (Inf 9, 2 Seiten: Grundstruktur SELECT–HAVING, WHERE/LIKE/IS NULL, Aggregatfunktionen, GROUP BY/HAVING mit Beispielen) liegt im Klassennotizbuch in OneNote – bei Teil B explizit als Nachschlagewerk erlauben und darauf hinweisen.</p>
                 <ol>
                     <li><b>Ergebnistabelle</b></li>
                     <li><b>Spalten</b> (Projektion)</li>
