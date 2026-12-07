@@ -103,7 +103,10 @@
                     <div class="shape shape-3"></div>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Titel</h4>                <p>Heute: <b>Modellierung</b> – von der Realität über das OO-Modell zum DB-Schema, dann die drei Kardinalitäten 1:1, 1:n, n:m.</p>                <p><b>Fachbegriffe heute:</b> Modell, Klasse, Attribut, Beziehung, Kardinalität, Primärschlüssel, Fremdschlüssel, Beziehungstabelle, NULL-Wert, zusammengesetzter Primärschlüssel, Self-Beziehung.</p>                <p>Passendes AB: tabellenInstaHub (Klassendiagramm, Assoziationen, relationales Schema).</p>
+            </aside></section>
 
         <!-- FOLIE 2: Es dreht sich alles um Modellierung -->
         <section class="slide">
@@ -125,7 +128,10 @@
                 </div>
                 <div class="callout animated"><i class="fas fa-wand-magic-sparkles"></i>Unser <b>Standardtrick: Bilde Sätze!</b> Lies die Beziehung als Satz mit Verben und zähle: „Ein Nutzer lädt (mehrere) Fotos hoch. Ein Foto gehört zu genau einem Nutzer." Die Zahlen sind die <b>Kardinalitäten</b>.</div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Modellierung Dreischritt</h4>                <p>Dreischritt an der Folie entlang moderieren: <b>Realität</b> (Szenario) → <b>OO-Modell</b> (Klassen mit Attributen, Beziehungen mit Verb und Leserichtung) → <b>DB-Schema</b> (Tabellen, Datentypen, Primärschlüssel, Beziehungen als Fremdschlüssel).</p>                <p>Fachbegriffe: <b>Modell/Modellierung</b>, <b>Klasse</b>, <b>Attribut</b>, <b>Beziehung</b>, <b>Datentyp</b>, <b>Primärschlüssel</b>, <b>Fremdschlüssel</b>.</p>                <p class="tip">Den „Bilde Sätze!"-Trick hier einführen – er trägt durch alle drei Fälle.</p>
+            </aside></section>
 
         <!-- FOLIE 3: Datenmodell InstaHub -->
         <section class="slide">
@@ -187,7 +193,10 @@
                 </div>
                 <p class="hint animated" style="margin-top: 2px;">Frage an euch: <b style="color:#ffd93d;">Bilde Sätze!</b> Welche Beziehungstypen stecken hier drin? Wir schauen uns die drei Fälle einzeln an.</p>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Datenmodell</h4>                <p>Frage an SuS: „Bilde Sätze! Welche Beziehungstypen stecken hier drin?" – kurz sammeln lassen, ohne bereits aufzulösen.</p>                <p>Lösungen für mich: users→photos <b>1:n</b> (lädt hoch), users→comments <b>1:n</b> (schreibt), photos→comments <b>1:n</b> (erhält), users→likes <b>n:m</b>, users→tags <b>n:m</b> (vergibt).</p>                <p>Dran denken: <b>Primärschlüssel</b> unterstrichen, <b>Fremdschlüssel</b> mit (FK) markiert.</p>
+            </aside></section>
 
         <!-- FOLIE 4: 1:1 -->
         <section class="slide">
@@ -242,7 +251,10 @@
                     <div class="callout"><i class="fas fa-lightbulb"></i>Die Beziehungstabelle kann mit <b>einer der beiden</b> Objekttabellen <b>verschmolzen</b> werden: In einer „1-Seite" taucht dann der Primärschlüssel der anderen „1-Seite" als <b>Fremdschlüssel</b> auf. <b>Achtung:</b> Leere Felder (NULL-Werte) können auftreten – nach Möglichkeit <b>vermeiden</b>!</div>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · 1:1 (users–sessions)</h4>                <p>Ablauf: erst <b>Bilde Sätze!</b> („Ein Nutzer hat genau eine Session…"), dann Beziehungstabelle zeigen, dann <b>Verschmelzen</b> mit einer der beiden 1-Seiten.</p>                <p>Fachbegriffe: <b>1:1-Beziehung</b>, <b>Beziehungstabelle</b>, <b>Verschmelzen</b>, <b>Fremdschlüssel</b>, <b>NULL-Wert</b> (leere Felder vermeiden!).</p>                <p class="tip">Nach dem Fragment fragen: „Warum kann hier NULL auftreten?" – wenn in der 1-Seite noch kein Gegenstück eingetragen ist.</p>
+            </aside></section>
 
         <!-- FOLIE 5: 1:n -->
         <section class="slide">
@@ -311,7 +323,10 @@
                     <div class="callout"><i class="fas fa-lightbulb"></i>Die Beziehungstabelle wird mit der <b>n-Seite</b> verschmolzen. In der n-Tabelle taucht dann der Primärschlüssel der „1-Seite" als <b>Fremdschlüssel</b> auf – hier: <code>photos.user_id</code> verweist auf <code>users.id</code>.</div>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · 1:n (users–photos)</h4>                <p>Wichtigster Fall – Zeit nehmen! Sätze: „Ein Nutzer lädt mehrere Fotos hoch. Ein Foto gehört zu genau einem Nutzer."</p>                <p>Regel mitschreiben lassen: <b>Die Beziehungstabelle wird mit der n-Seite verschmolzen. Der Primärschlüssel der 1-Seite wandert als Fremdschlüssel in die n-Tabelle</b> – hier photos.user_id → users.id.</p>                <p>Fachbegriffe: <b>1-Seite</b>, <b>n-Seite</b>, <b>Verschmelzen</b>, <b>Fremdschlüssel</b>.</p>                <p class="tip">Danach im Hub zeigen: SELECT user_id, description FROM photos – der FK ist real!</p>
+            </aside></section>
 
         <!-- FOLIE 6: n:m -->
         <section class="slide">
@@ -369,7 +384,10 @@
                     <div class="callout"><i class="fas fa-ban"></i>Bei n:m-Beziehungen ist <b>Verschmelzen nicht möglich</b>! Die Beziehungstabelle bleibt <b>eigene Tabelle</b> – ihr Primärschlüssel setzt sich aus <b>beiden Fremdschlüsseln</b> zusammen. Genauso funktionieren <code>follows</code> (Nutzer folgen Nutzern) und <code>tags</code> als Foto-Schlagworte.</div>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · n:m (likes)</h4>                <p>Sätze: „Ein Nutzer liked mehrere Fotos. Ein Foto wird von mehreren Nutzern geliked."</p>                <p>Regel: <b>Verschmelzen ist nicht möglich!</b> Die <b>Beziehungstabelle bleibt eigene Tabelle</b> – ihr <b>zusammengesetzter Primärschlüssel</b> besteht aus <b>beiden Fremdschlüsseln</b>.</p>                <p>Gleiche Bauweise: <b>follows</b> (Nutzer folgen Nutzern) und <b>tags</b> (Fotos bekommen Schlagworte).</p>                <p class="tip">Verständnisfrage: „Warum kann man likes nicht in photos unterbringen?" – ein Foto hat ja mehrere Liker.</p>
+            </aside></section>
 
         <!-- FOLIE 7: Zusammenfassung -->
         <section class="slide">
@@ -388,7 +406,10 @@
                     <p>Die erzeugte Beziehungstabelle lässt sich <b>nicht</b> mit einer der beiden Objekttabellen verschmelzen! Der Primärschlüssel der Beziehungstabelle ist <b>zusammengesetzt aus beiden Fremdschlüsseln</b> der Objekttabellen.</p>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Zusammenfassung</h4>                <p>Die drei Regeln noch einmal von den SuS formulieren lassen: 1:1 → mit einer 1-Seite verschmelzen; 1:n → mit der n-Seite verschmelzen (FK = PK der 1-Seite); n:m → eigene Beziehungstabelle mit zusammengesetztem PK.</p>                <p class="tip">Diese Folie eignet sich als Tafelansatz, falls jemand etwas notieren will.</p>
+            </aside></section>
 
         <!-- FOLIE 8: Anwenden auf InstaHub -->
         <section class="slide">
@@ -409,7 +430,10 @@
                 </div>
                 <p class="hint animated">Passend dazu: Arbeitsblatt <b>tabellenInstaHub</b> (Klassendiagramm, Assoziationen, relationales Schema für photos und tags entwerfen).</p>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Anwenden &amp; Knobelaufgaben</h4>                <p>Lösungen für mich:</p>                <ol><li><b>follows</b>: n:m, aber <b>beide Seiten sind dieselbe Tabelle</b> (Self-Beziehung!) – zwei Fremdschlüssel follower_id und following_id zeigen beide auf users.id.</li><li><b>comments</b>: <b>zwei Fremdschlüssel</b> (user_id → users, photo_id → photos) – eine Tabelle kann mit zwei Tabellen verknüpft sein.</li><li>In <b>photos</b> steht kein username, sondern nur user_id: sonst <b>Redundanz</b> (Daten stünden doppelt) und Inkonsistenz-Gefahr; der FK verweist eindeutig.</li></ol>                <p>Passendes AB: tabellenInstaHub – Klassendiagramm, Assoziationen und relationales Schema für photos und tags entwerfen lassen.</p>
+            </aside></section>
 
         <!-- FOLIE 9: Ausblick -->
         <section class="slide cta-slide">
@@ -425,7 +449,10 @@
                     <span class="cta-button primary"><i class="fas fa-link"></i> Weiter geht's mit: JOINs</span>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Abschluss</h4>                <p>Merkzettel von den SuS vorlesen lassen: Beziehungen als Sätze mit <b>Kardinalitäten</b> beschreiben, <b>1:1/1:n/n:m</b> unterscheiden, <b>Verschmelzen</b> und <b>Fremdschlüssel</b> richtig platzieren, <b>NULL-Werte</b> vermeiden.</p>                <p>Überleitung: „Genau auf diesen Fremdschlüsseln bauen die <b>JOINs</b> auf" – nächstes Deck.</p>
+            </aside></section>
 
     </div>
 

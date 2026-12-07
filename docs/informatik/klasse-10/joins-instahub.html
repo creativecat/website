@@ -94,7 +94,10 @@
                     <div class="shape shape-3"></div>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Titel</h4>                <p>Heute: Daten aus mehreren Tabellen verbinden. <b>Fachbegriffe heute:</b> Verbund, Kreuzprodukt (kartesisches Produkt), INNER JOIN, ON-Klausel, Alias (AS), Self-Join, Unterabfrage.</p>                <p>Passende ABs: verbundInstaHub 01 + 02 (von Anja Eckstein).</p>
+            </aside></section>
 
         <!-- FOLIE 2: Warum JOINs -->
         <section class="slide">
@@ -135,7 +138,10 @@
                     </div>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Warum JOINs?</h4>                <p>Einstiegsfrage: „Wer kennt die Email von samina369?" – in <b>photos</b> steht sie nicht, nur die <b>user_id</b>. Saubere Modellierung (keine Daten doppelt!) heißt: Informationen liegen verteilt.</p>                <p>Fachbegriffe: <b>Fremdschlüssel</b> (photos.user_id), <b>Primärschlüssel</b> (users.id).</p>                <p class="tip">Klassenziel formulieren: zwei Tabellen zu einer Ergebnistabelle verbinden = JOIN.</p>
+            </aside></section>
 
         <!-- FOLIE 3: Erster Verbund -->
         <section class="slide">
@@ -166,7 +172,10 @@
                     </div>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Der erste Verbund</h4>                <p>Schreibweise: <b>FROM users, photos</b> (zwei Tabellen, Komma) + Verknüpfung in <b>WHERE</b>: photos.user_id = users.id.</p>                <p>Fachbegriff: <b>Verbund</b>. Ergebnis: eine große Ergebnistabelle mit Spalten beider Tabellen – für jede Fotozeile die passenden Nutzerdaten.</p>                <p class="tip">SuS erklären lassen: „Warum passt users.id zu photos.user_id?"</p>
+            </aside></section>
 
         <!-- FOLIE 4: Kreuzprodukt -->
         <section class="slide">
@@ -199,7 +208,10 @@
                 </div>
                 <div class="callout animated"><i class="fas fa-shield-halved"></i><b>Merke:</b> Sobald mehrere Tabellen in <code>FROM</code> stehen, <b>muss</b> die WHERE-Klausel sie vernünftig verknüpfen – sonst liefert die Abfrage Müll.</div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Kreuzprodukt</h4>                <p>Ohne WHERE-Verknüpfung: <b>Kreuzprodukt</b> (kartesisches Produkt) – jede Zeile mit jeder: 3 Nutzer × 3 Fotos = 9 Zeilen, davon die meisten unsinnig.</p>                <p>Merksatz: „Mehrere Tabellen im FROM? Dann MUSS die WHERE-Klausel sie verknüpfen!"</p>                <p class="tip">Mini-Quiz: „Wie viele Zeilen bei 100 Nutzern und 50 Fotos?" (5000)</p>
+            </aside></section>
 
         <!-- FOLIE 5: INNER JOIN -->
         <section class="slide">
@@ -225,7 +237,10 @@
                 </div>
                 <div class="callout frag" data-g="2"><i class="fas fa-scale-balanced"></i>Beide Schreibweisen (Komma im FROM oder <code>INNER JOIN ... ON</code>) liefern <b>genau dasselbe Ergebnis</b>. Die JOIN-Schreibweise ist klarer und wird im Professional-Umfeld bevorzugt.</div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · INNER JOIN</h4>                <p>Sauberere Schreibweise: <b>INNER JOIN users ON photos.user_id = users.id</b>. Die Verknüpfungsbedingung steht in der <b>ON-Klausel</b>, weitere Filter kommen in WHERE.</p>                <p>Wichtig: Beide Schreibweisen (Komma im FROM bzw. INNER JOIN … ON) liefern <b>dasselbe Ergebnis</b> – INNER JOIN ist aber eindeutiger und Profi-Standard.</p>                <p class="tip">Fragmente: erst Beispiel mit Filter (samina369), dann Gleichwertigkeits-Callout.</p>
+            </aside></section>
 
         <!-- FOLIE 6: Merksatz FK -->
         <section class="slide">
@@ -244,7 +259,10 @@
                     <p>Hat eine Tabelle zwei Fremdschlüssel (wie <code>comments</code>), kann sie mit <b>zwei</b> Tabellen verbunden werden – einfach zwei <code>INNER JOIN</code> hintereinander.</p>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Merksatz</h4>                <p>Die drei Schritte von den SuS wiederholen lassen: (1) <b>Fremdschlüssel</b> finden, (2) in ON mit dem <b>Primärschlüssel</b> der Zieltabelle gleichsetzen, (3) bei mehreren FKs mehrfach JOINen.</p>                <p>Fingerübung erwähnen: <b>comments</b> hat ZWEI Fremdschlüssel (user_id, photo_id) → zwei JOINs möglich.</p>
+            </aside></section>
 
         <!-- FOLIE 7: Übung comments -->
         <section class="slide">
@@ -275,7 +293,10 @@
                     </div>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Übung comments</h4>                <p>SuS erst selbst probieren lassen (2–3 Min), dann Fragment aufdecken.</p>                <p>Musterlösung: SELECT users.username, comments.body, photos.description FROM comments INNER JOIN users ON comments.user_id = users.id INNER JOIN photos ON comments.photo_id = photos.id;</p>                <p>Variante für Schnelle: ORDER BY users.username ergänzen.</p>                <p class="tip">Typische Fehler: ON-Klausel vergessen (Kreuzprodukt!), Spaltennamen ohne Tabellenpräfix bei Doppeldeutigkeit (id).</p>
+            </aside></section>
 
         <!-- FOLIE 8: Kombiniert Top 10 -->
         <section class="slide">
@@ -299,7 +320,10 @@
                 </div>
                 <p class="hint animated">Hier siehst du: JOINs machen erst <b>richtige</b> Auswertungen möglich – genau solche Dashboards zeigen wir als Admins von InstaHub!</p>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Top-10-Fotos</h4>                <p>Alles kombiniert: <b>zwei INNER JOINs</b> (users, likes – die n:m-Beziehungstabelle likes ist der „Kleister"), <b>GROUP BY photos.id</b>, COUNT(likes.id), <b>ORDER BY … DESC</b>, <b>LIMIT 10</b>.</p>                <p>Fachbegriffe: Aggregatfunktion, Alias, Gruppierung. Bezug zum Kardinalitäten-Deck: „Genau dafür brauchen wir die Beziehungstabelle!"</p>                <p class="tip">Live laufen lassen und SuS die Top 3 ablesen lassen.</p>
+            </aside></section>
 
         <!-- FOLIE 9: Self-Join follows -->
         <section class="slide">
@@ -326,7 +350,10 @@
                 </div>
                 <div class="callout frag" data-g="2"><i class="fas fa-wand-magic-sparkles"></i>Mit <code>AS</code> bekommen die beiden Kopien von users eigene <b>Alias-Namen</b> (<code>f</code> und <code>g</code>). So weiß SQL, welche „Kopie" gemeint ist. <b>Folge-Daten wie „Follower-Zahl pro User" werten wir genau so aus!</b></div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Self-Join follows</h4>                <p>Spezialfall: <b>follows</b> verknüpft users mit users – <b>beide Fremdschlüssel zeigen auf dieselbe Tabelle</b> = <b>Self-Join</b>.</p>                <p>Ohne <b>Alias</b> (AS f, AS g) wüsste SQL nicht, welche users-Kopie gemeint ist – Aliasse hier zwingend!</p>                <p>Begriffe: Self-Join, Alias, Beziehungstabelle. Kontrolle: „Wer folgt wem?" an 2–3 Ergebniszeilen lesen lassen.</p>
+            </aside></section>
 
         <!-- FOLIE 10: Unterabfragen -->
         <section class="slide">
@@ -346,7 +373,10 @@
                 </div>
                 <div class="callout animated"><i class="fas fa-scale-balanced"></i><b>JOIN oder Unterabfrage?</b> Brauchst du Spalten aus der anderen Tabelle (z.B. die Email), nimm einen JOIN. Brauchst du nur einen Wert zum Filtern, reicht oft die Unterabfrage.</div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Unterabfragen</h4>                <p>Wenn man nur einen <b>Wert</b> braucht (z.B. die id von samina369), reicht eine <b>Unterabfrage</b>: die <b>innere Abfrage</b> läuft zuerst, ihr Ergebnis setzt die <b>äußere Abfrage</b> als Wert ein – <b>Klammern nicht vergessen!</b></p>                <p>Entscheidungshilfe: Spalten aus der anderen Tabelle → JOIN; nur ein Wert zum Filtern → Unterabfrage.</p>                <p class="tip">Typischer Fehler: ohne Klammern oder mehrere Ergebniszeilen in = (…).</p>
+            </aside></section>
 
         <!-- FOLIE 11: Merkzettel -->
         <section class="slide cta-slide">
@@ -363,7 +393,10 @@
                     <span class="cta-button primary"><i class="fas fa-laptop-code"></i> Jetzt üben: Arbeitsblätter verbundInstaHub 01 + 02</span>
                 </div>
             </div>
-        </section>
+        
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Merkzettel</h4>                <p>Die fünf Punkte von SuS vorlesen lassen. Anschluss: AB verbundInstaHub 01 + 02.</p>                <p>Rückblick-Fragen: „Was passiert ohne ON/WHERE-Verknüpfung?" (Kreuzprodukt) – „Warum Aliasse beim Self-Join?"</p>
+            </aside></section>
 
     </div>
 
