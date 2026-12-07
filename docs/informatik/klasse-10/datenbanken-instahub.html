@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Datenbanken mit InstaHub – Wiederholung aus der 9. Klasse</title>
+    <title>Datenbanken mit InstaHub – Wiederholung Teil 1</title>
     <link rel="stylesheet" href="../style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -113,13 +113,8 @@
         <div class="brand"><i class="fas fa-database"></i>InstaHub &amp; SQL</div>
         <a data-slide="0" class="active"><span class="n">1</span>Titel</a>
         <a data-slide="1"><span class="n">2</span>Mitgebracht &amp; neu</a>
-        <a data-slide="2"><span class="n">3</span>Eigener Hub &amp; Rollen</a>
-        <a data-slide="3"><span class="n">4</span>Klassendiagramm</a>
-        <a data-slide="4"><span class="n">5</span>SELECT &amp; Co.</a>
-        <a data-slide="5"><span class="n">6</span>WHERE</a>
-        <a data-slide="6"><span class="n">7</span>Aggregatfunktionen</a>
-        <a data-slide="7"><span class="n">8</span>GROUP BY / HAVING</a>
-        <a data-slide="8"><span class="n">9</span>Jetzt bist du dran</a>
+        <a data-slide="2"><span class="n">3</span>Klassendiagramm</a>
+        <a data-slide="3"><span class="n">4</span>Jetzt bist du dran</a>
     </nav>
 
     <div class="presentation-container">
@@ -138,7 +133,7 @@
                 </div>
             </div>
             <aside class="mod-notes">
-                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Titel</h4>                <p>Ablauf heute: kurz durch die Folien (SuS schreiben Teil A des AB mit!), dann eigenen Hub anlegen, dann Teil B am Hub. <b>Taste „M"</b> öffnet dieses Mod-Fenster.</p>                <p><b>Fachbegriffe heute (schreiben die SuS in Teil A mit):</b> Datensatz, Attribut, Primärschlüssel, Fremdschlüssel, Klassendiagramm, Datenbankmanagementsystem, Ergebnistabelle, Projektion, Selektion, Aggregatfunktion, Gruppe.</p>                <p>Die Lückennummern laufen genau mit der Präsentationsreihenfolge mit: Es wird nie in den Nummern gesprungen. Ab Folie 4 (Klassendiagramm) wird Nr. 1 ausgefüllt.</p>                <p>Spickzettel SQL liegt im Klassennotizbuch (OneNote) – bei Teil B erlaubt.</p>
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Titel</h4>                <p>Ablauf Teil 1: Theorie bis zum Klassendiagramm (SuS füllen AB Teil A <b>Nr. 1–4</b> mit!), dann AB im Klassennotizbuch zeigen, dann legt jeder seinen eigenen Hub an. <b>Hausaufgabe:</b> Teil B – die Abfragen. <b>Taste „M"</b> öffnet dieses Mod-Fenster.</p>                <p><b>Fachbegriffe heute (Teil A Nr. 1–4):</b> Datensatz, Attribut, Primärschlüssel, Fremdschlüssel, Klassendiagramm.</p>                <p>Die Lückennummern laufen chronologisch mit der Präsentation mit: Auf der Klassendiagramm-Folie (Nr. 3) werden Nr. 1–4 ausgefüllt. Die Abfragen (Teil A Nr. 5–14) kommen in der nächsten Theoriestunde – Teil 2 des Decks.</p>                <p>Spickzettel SQL liegt im Klassennotizbuch (OneNote) – bei Teil B erlaubt.</p>
             </aside></section>
 
         <!-- FOLIE 2: Mitgebracht & neu -->
@@ -177,30 +172,7 @@
                 <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Mitgebracht &amp; neu</h4>                <p><b>Wichtig betonen:</b> Kardinalitäten/Beziehungen sind <b>völlig neu</b> – keine Vertiefung! In der 9. Klasse gab es nur <b>Klassenkarten</b> zu einzelnen Klassen; daraus wird jetzt ein <b>Klassendiagramm</b> mit mehreren Klassen.</p>                <p>Begriffe kurz abfragen lassen: <b>Klasse, Attribut, Tabelle, Primärschlüssel</b>. Später neu: <b>Kardinalität, JOIN, Redundanz, Anomalie, INSERT/UPDATE/DELETE</b>. Lehrplan LB 10.1 verlangt: Klassendiagramm mit mehreren Klassen, Kardinalität, PK/FK, SQL-Abfragen über verknüpfte Tabellen, Redundanz/Konsistenz/Anomalien, Bewertung Chancen &amp; Risiken verknüpfter Daten. INSERT/UPDATE/DELETE und Datenschutz sind Ergänzung über den InstaHub-Fahrplan (nicht explizit im Lehrplan).</p>                <p class="tip">Nur die goldene Karte (Beziehungen &amp; Verknüpfen) ist heute „Ausblick", alles andere ist Auffrischung – das je Karte gelb Markierte kommt später dran. AB bleibt hier noch zu!</p>
             </aside></section>
 
-        <!-- FOLIE 3: Eigener Hub & Rollen -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-user-shield"></i> Dein eigener Hub – vom Nutzer zur Datenbank-Admin</h2>
-                <div class="cols2">
-                    <div class="animated">
-                        <ul style="text-align:left; padding-left: 0; list-style: none;">
-                            <li style="padding:7px 0;"><i class="fas fa-globe" style="color:#ffd93d;"></i>&nbsp; Lege deinen <b>eigenen Hub</b> an: <b>admin.instahub.org/hubs/create</b></li>
-                            <li style="padding:7px 0;"><i class="fas fa-user-tie" style="color:#ffd93d;"></i>&nbsp; Trage bei <b>„Dein Lehrer"</b> den Benutzernamen <b>Mathlet</b> ein – ich schalte deinen Hub frei</li>
-                            <li style="padding:7px 0;"><i class="fas fa-check" style="color:#ffd93d;"></i>&nbsp; Danach erreichst du dein Netzwerk unter <b>deinname.instahub.org</b> – mit deinem eigenen Admin-Zugang</li>
-                            <li style="padding:7px 0;"><i class="fas fa-arrow-right-arrow-left" style="color:#9ff3ff;"></i>&nbsp; Bei Instagram &amp; Co. seid ihr <b>Nutzer</b> – hier wechselt ihr auf die <b>andere Seite</b>: Ihr verwaltet die <b>Datenbank hinter dem Netzwerk</b></li>
-                            <li style="padding:7px 0;"><i class="fas fa-database" style="color:#9ff3ff;"></i>&nbsp; Datenbank-Symbol → SQL-Fenster (und Suchmaske mit Haken bei <b>„Zeige SQL"</b>)</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="callout"><i class="fas fa-shield-halved"></i><b>Wichtig – eigenes Passwort!</b> Dein Hub ist eine echte Web-App im offenen Internet. InstaHub speichert Passwörter zwar <b>verschlüsselt</b> – aber Verschlüsselung allein schützt nicht: Mit <b>Brute-Force-Angriffen</b>, die heute auch <b>KI-gestützt</b> und damit deutlich schneller und cleverer schwache Passwörter knacken, sind kurze oder woanders genutzte Passwörter ein Risiko. Nutze deshalb ein <b>langes</b> Passwort, das du <b>nirgends sonst</b> verwendest.</div>
-                    </div>
-                </div>
-            </div>
-            <aside class="mod-notes">
-                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Eigener Hub &amp; Rollen</h4>                <p>Ablauf laut machen lassen: <b>admin.instahub.org/hubs/create</b> → bei „Dein Lehrer" <b>Mathlet</b> eintragen → ich schalte frei → eigener Hub unter <b>name.instahub.org</b>, dort ist man <b>admin</b>.</p>                <p>Passwort: InstaHub speichert es <b>verschlüsselt</b> – aber gegen <b>Brute-Force-Angriffe</b> (heute auch <b>KI-gestützt</b>) hilft nur ein langes Passwort, das man <b>sonst nirgends</b> benutzt.</p>                <p>Fachbegriffe: <b>Rolle/Berechtigung</b>, <b>Datenbank-Admin</b>. Hinweis geben: Im SQL-Fenster wird nur der <b>erste Befehl</b> ausgeführt.</p>                <p class="tip">AB Teil A bleibt hier noch zu – ab der nächsten Folie (Klassendiagramm) geht es mit Nr. 1 los.</p>
-            </aside></section>
-
-        <!-- FOLIE 4: Klassendiagramm -->
+        <!-- FOLIE 3: Klassendiagramm -->
         <section class="slide">
             <div class="slide-content">
                 <h2 class="gradient-text animated"><i class="fas fa-project-diagram"></i> Das Klassendiagramm von InstaHub</h2>
@@ -264,158 +236,28 @@
                 </div>
             </div>
             <aside class="mod-notes">
-                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Klassendiagramm · AB Nr. 1–4 (nacheinander!)</h4>                <p>SuS füllen jetzt der Reihe nach aus: <b>Datensatz</b> = Zeile und <b>Attribut</b> = Spalte (Nr. 1), <b>Primärschlüssel</b> = unterstrichen, macht jede Zeile eindeutig (Nr. 2), <b>Fremdschlüssel</b> = (FK), zeigt auf den Primärschlüssel einer anderen Klasse (Nr. 3), <b>Klassendiagramm</b> = mehrere Klassenkarten mit Beziehungen (Nr. 4).</p>                <p>Fragen ans Publikum: „Welches Attribut in photos ist der Fremdschlüssel?" (user_id) – „Worauf zeigt er?" (users.id).</p>                <p class="tip">Kardinalitäten und „Bilde Sätze!" bewusst NICHT behandeln – das kommt mit dem Kardinalitäten-Deck.</p>
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Klassendiagramm · AB Nr. 1–4 (nacheinander!)</h4>                <p>SuS füllen jetzt der Reihe nach aus: <b>Datensatz</b> = Zeile und <b>Attribut</b> = Spalte (Nr. 1), <b>Primärschlüssel</b> = unterstrichen, macht jede Zeile eindeutig (Nr. 2), <b>Fremdschlüssel</b> = (FK), zeigt auf den Primärschlüssel einer anderen Klasse (Nr. 3), <b>Klassendiagramm</b> = mehrere Klassenkarten mit Beziehungen (Nr. 4).</p>                <p>Fragen ans Publikum: „Welches Attribut in photos ist der Fremdschlüssel?" (user_id) – „Worauf zeigt er?" (users.id).</p>                <p>Nach dieser Folie: AB im Klassennotizbuch (OneNote) zeigen und ausfüllen lassen, dann Hub anlegen (nächste Folie).</p>                <p class="tip">Kardinalitäten und „Bilde Sätze!“ bewusst NICHT behandeln – das kommt mit dem Kardinalitäten-Deck.</p>
             </aside></section>
 
-        <!-- FOLIE 5: SELECT & Co -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-magnifying-glass"></i> SELECT – Spalten auswählen, ordnen, begrenzen</h2>
-                <div class="cols2">
-                    <div class="code-window animated">
-                        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung in einem Blick</span></div>
-                        <pre><span class="cm">// Projektion: nur bestimmte Spalten zeigen</span>
-<span class="kw">SELECT</span> username, city <span class="kw">FROM</span> users
-
-<span class="cm">// Sortieren (Standard: ASC aufsteigend)</span>
-<span class="kw">SELECT</span> username, centimeters <span class="kw">FROM</span> users
-<span class="kw">ORDER BY</span> centimeters <span class="kw">DESC</span>
-
-<span class="cm">// Doppelte Werte nur einmal zeigen</span>
-<span class="kw">SELECT DISTINCT</span> city <span class="kw">FROM</span> users
-
-<span class="cm">// Nur die ersten Zeilen anzeigen</span>
-<span class="kw">SELECT</span> username <span class="kw">FROM</span> users <span class="kw">LIMIT</span> 5</pre>
-                    </div>
-                    <div>
-                        <table class="db-table animated">
-                            <tr><th>username</th><th>centimeters</th></tr>
-                            <tr><td>leon34</td><td>192</td></tr>
-                            <tr><td>maja217</td><td>181</td></tr>
-                            <tr><td>eliana157</td><td>176</td></tr>
-                        </table>
-                        <div class="frag" data-g="1">
-                            <div class="callout"><i class="fas fa-bolt"></i>Das Prinzip: <code>SELECT</code> wählt <b>Spalten</b> (Projektion), <code>FROM</code> nennt die <b>Tabelle</b>, <code>ORDER BY</code> sortiert <b>Zeilen</b>, <code>DISTINCT</code> entfernt <b>Duplikate</b>, <code>LIMIT</code> begrenzt die <b>Anzahl</b>.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <aside class="mod-notes">
-                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · SELECT &amp; Co. · AB Nr. 5–10 (nacheinander!)</h4>                <p>SuS füllen weiter der Reihe nach aus: <b>Datenbankmanagementsystem</b>/DBMS – InstaHub ist eins! (Nr. 5), <b>Ergebnistabelle</b> (Nr. 6), <b>Projektion</b> = Spaltenauswahl (Nr. 7), DESC = <b>absteigend</b> (Nr. 8), DISTINCT = nur <b>einmal</b> (Nr. 9), LIMIT begrenzt die <b>Zeilen</b> (Nr. 10).</p>                <p>Demonstration live im Hub: gleiche Abfrage erst in der Suche der Weboberfläche, dann in SQL – zeigt die Stärke von SELECT.</p>                <p class="tip">Nicht vergessen: „SELECT * nimmt alle Spalten – trotzdem Projektion!", und ASC ist Standard.</p>
-            </aside></section>
-
-        <!-- FOLIE 7: WHERE -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-filter"></i> WHERE – Zeilen gezielt auswählen (Selektion)</h2>
-                <div class="code-window animated">
-                    <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung</span></div>
-                    <pre><span class="cm">// Vergleiche: =  !=  &lt;  &gt;  &lt;=  &gt;=</span>
-<span class="kw">SELECT</span> * <span class="kw">FROM</span> users <span class="kw">WHERE</span> gender = 'female'
-<span class="kw">SELECT</span> * <span class="kw">FROM</span> users <span class="kw">WHERE</span> centimeters &gt; 180
-
-<span class="cm">// Suchmuster: LIKE mit % (beliebige Zeichen)</span>
-<span class="kw">SELECT</span> username <span class="kw">FROM</span> users <span class="kw">WHERE</span> username <span class="kw">LIKE</span> '%42%'
-
-<span class="cm">// Logische Operatoren: AND, OR, NOT</span>
-<span class="kw">SELECT</span> * <span class="kw">FROM</span> users
-<span class="kw">WHERE</span> city = 'Berlin' <span class="kw">AND</span> gender = 'male' <span class="kw">AND NOT</span> name <span class="kw">LIKE</span> 'F%'</pre>
-                </div>
-                <div class="frag" data-g="1">
-                    <div class="chip-row">
-                        <div class="chip"><b>WHERE</b> filtert <b>Zeilen</b> nach Bedingungen – nur wahre Zeilen kommen ins Ergebnis</div>
-                        <div class="chip">Text in <b>Hochkommas</b>, Zahlen ohne!</div>
-                    </div>
-                </div>
-                <div class="frag" data-g="2">
-                    <div class="callout"><i class="fas fa-triangle-exclamation"></i><b>Klammer-Falle:</b> <code>city = 'Berlin' AND gender = 'male' OR gender = 'female'</code> liefert <b>alle</b> Frauen! Klammern setzen: <code>city = 'Berlin' AND (gender = 'male' OR gender = 'female')</code></div>
-                </div>
-            </div>
-            <aside class="mod-notes">
-                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · WHERE · AB Nr. 11–12 (nacheinander!)</h4>                <p>SuS füllen aus: <b>Selektion</b> = Zeilenauswahl nach Bedingung (Nr. 11), Textwerte in <b>Hochkommas</b> (Nr. 12).</p>                <p>Fachbegriffe: <b>Bedingung</b>, <b>Vergleichsoperatoren</b> (=, !=, &lt;, &gt;, &lt;=, &gt;=), <b>logische Operatoren</b> (AND, OR, NOT), <b>Platzhalter</b> bei LIKE (% = beliebig viele Zeichen).</p>                <p class="tip">Klammer-Falle (Fragment 2) als Mini-Quiz: „Was liefert diese Abfrage?" – erst raten lassen, dann auflösen.</p>
-            </aside></section>
-
-        <!-- FOLIE 8: Aggregatfunktionen -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-calculator"></i> Aggregatfunktionen – viele Werte, eine Zahl</h2>
-                <div class="cols2-equal">
-                    <div>
-                        <table class="db-table animated">
-                            <tr><th>Funktion</th><th>Bedeutung</th></tr>
-                            <tr><td>COUNT(*)</td><td>Anzahl der Zeilen</td></tr>
-                            <tr><td>MIN(x)</td><td>kleinster Wert</td></tr>
-                            <tr><td>MAX(x)</td><td>größter Wert</td></tr>
-                            <tr><td>AVG(x)</td><td>Durchschnitt</td></tr>
-                            <tr><td>SUM(x)</td><td>Summe</td></tr>
-                        </table>
-                        <p class="hint animated">Mit <b>AS</b> bekommt die Ergebnisspalte einen sprechenden Namen.</p>
-                    </div>
-                    <div class="code-window animated">
-                        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung</span></div>
-                        <pre><span class="cm">// Wie viele Mitglieder gibt es?</span>
-<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahl
-<span class="kw">FROM</span> users
-
-<span class="cm">// Wie groß, wie alt, wie durchschnittlich?</span>
-<span class="kw">SELECT</span> <span class="fn">MIN</span>(centimeters), <span class="fn">MAX</span>(centimeters),
-       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(centimeters), 1) <span class="kw">AS</span> durchschnitt
-<span class="kw">FROM</span> users</pre>
-                    </div>
-                </div>
-            </div>
-            <aside class="mod-notes">
-                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Aggregatfunktionen · AB Nr. 13</h4>                <p>SuS füllen aus: <b>Aggregatfunktionen</b> fassen viele Werte zu einer Zahl zusammen (Nr. 13): COUNT zählt, MIN/MAX kleinster/größter Wert, AVG Durchschnitt, SUM Summe.</p>                <p>Fachbegriff: <b>Alias</b> mit AS – sprechender Name für die Ergebnisspalte.</p>                <p class="tip">Live zeigen: MIN/MAX/AVG von centimeters – die Körpergrößen sind realistisch verteilt wie in der Bevölkerung!</p>
-            </aside></section>
-
-        <!-- FOLIE 9: GROUP BY / HAVING -->
-        <section class="slide">
-            <div class="slide-content">
-                <h2 class="gradient-text animated"><i class="fas fa-layer-group"></i> GROUP BY &amp; HAVING – gruppieren und filtern</h2>
-                <div class="code-window animated">
-                    <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung</span></div>
-                    <pre><span class="cm">// Wie viele Mitglieder gibt es je Stadt?</span>
-<span class="kw">SELECT</span> city, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahlUser
-<span class="kw">FROM</span> users
-<span class="kw">GROUP BY</span> city
-
-<span class="cm">// … aber nur Städte mit mehr als zwei Mitgliedern</span>
-<span class="kw">SELECT</span> city, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahlUser
-<span class="kw">FROM</span> users
-<span class="kw">GROUP BY</span> city
-<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt; 2</pre>
-                </div>
-                <div class="frag" data-g="1">
-                    <div class="chip-row">
-                        <div class="chip"><b>GROUP BY</b> fasst Zeilen mit gleichem Wert zu Gruppen zusammen – die Aggregatfunktion rechnet dann je Gruppe</div>
-                        <div class="chip"><b>HAVING</b> filtert die <b>Ergebnisse</b> – WHERE kann keine Aggregatfunktion prüfen!</div>
-                    </div>
-                </div>
-            </div>
-            <aside class="mod-notes">
-                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · GROUP BY &amp; HAVING · AB Nr. 14 (zwei Lücken!)</h4>                <p>SuS füllen aus: GROUP BY fasst Zeilen mit gleichem Wert zu einer <b>Gruppe</b> zusammen, HAVING filtert diese <b>Gruppen</b> (Nr. 14, beide Lücken!).</p>                <p>Merksatz mitsprechen lassen: <b>WHERE filtert Zeilen (vor der Gruppierung), HAVING filtert Gruppen (nach der Gruppierung)</b> – WHERE darf keine Aggregatfunktion prüfen.</p>                <p class="tip">Wenn Zeit knapp: HAVING-Beispiel nur zeigen, nicht selbst rechnen lassen.</p>
-            </aside></section>
-
-        <!-- FOLIE 10: Abschluss -->
+        <!-- FOLIE 4: Abschluss Teil 1 -->
         <section class="slide cta-slide">
             <div class="slide-content">
                 <h2 class="gradient-text animated">Jetzt bist du dran!</h2>
-                <p class="animated">Leg deinen eigenen Hub an – und bearbeite das Arbeitsblatt zur Tabelle <b>users</b>.</p>
                 <ul class="check-list animated">
-                    <li><i class="fas fa-check-circle"></i> <b>Projektion</b> (Spalten wählen) und <b>Selektion</b> (Zeilen filtern) sicher anwenden</li>
-                    <li><i class="fas fa-check-circle"></i> ORDER BY, DISTINCT und LIMIT gezielt einsetzen</li>
-                    <li><i class="fas fa-check-circle"></i> Aggregatfunktionen mit GROUP BY und HAVING auswerten</li>
+                    <li><i class="fas fa-book-bookmark"></i> <b>Arbeitsblatt im Klassennotizbuch finden:</b> In OneNote im Klassennotizbuch deiner Klasse – direkt in OneNote ausfüllen (Teil A Nr. 1–4 besprechen wir gerade)</li>
+                    <li><i class="fas fa-globe"></i> <b>Eigenen Hub anlegen:</b> admin.instahub.org/hubs/create – bei „Dein Lehrer“ <b>Mathlet</b> eintragen, dann erreichst du ihn unter <b>deinname.instahub.org</b></li>
+                    <li><i class="fas fa-database"></i> <b>SQL-Fenster finden:</b> Werkzeuge / SQL – im SQL-Fenster wird nur der <b>erste Befehl</b> ausgeführt, jede Anweisung endet mit Semikolon ;</li>
                 </ul>
                 <div class="cta-buttons animated">
                     <span class="cta-button primary"><i class="fas fa-right-to-bracket"></i> admin.instahub.org/hubs/create</span>
                     <span class="cta-button secondary"><i class="fas fa-user-tie"></i> Dein Lehrer: Mathlet</span>
                 </div>
                 <div class="callout ok animated" style="max-width: 720px; margin: 18px auto 0; text-align: left;">
-                    <i class="fas fa-book-bookmark"></i><b>Nachschlagen ausdrücklich erlaubt!</b> Euer <b>Spickzettel SQL</b> aus der 9. Klasse liegt im <b>Klassennotizbuch</b> in OneNote – SELECT bis HAVING, LIKE, IS NULL und alle Aggregatfunktionen auf zwei Seiten. Haltet ihn beim Üben bereit!
+                    <i class="fas fa-book-bookmark"></i><b>Nachschlagen ausdrücklich erlaubt!</b> Euer <b>Spickzettel SQL</b> aus der 9. Klasse und das <b>Arbeitsblatt</b> liegen im <b>Klassennotizbuch</b> in OneNote – SELECT bis HAVING, LIKE, IS NULL und alle Aggregatfunktionen auf zwei Seiten.
                 </div>
             </div>
             <aside class="mod-notes">
-                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Abschluss · AB Teil A – komplette Musterlösung (in Reihenfolge!)</h4>                <p>Vor Teil B zusammen vergleichen – die Nummern laufen wie in der Präsentation:</p>                <ol><li><b>Datensatz</b> (Zeile), <b>Attribut</b> (Spalte)</li><li><b>Primärschlüssel</b> (id)</li><li><b>Fremdschlüssel</b> (photos.user_id)</li><li><b>Klassendiagramm</b></li><li><b>Datenbankmanagementsystem</b> (DBMS)</li><li><b>Ergebnistabelle</b></li><li><b>Projektion</b></li><li><b>absteigend</b> (DESC)</li><li>nur <b>einmal</b> (DISTINCT)</li><li>die <b>Zeilen</b> (LIMIT)</li><li><b>Selektion</b></li><li><b>Hochkommas</b> (einfache Anführungszeichen)</li><li><b>Aggregatfunktionen</b></li><li><b>Gruppe</b>; filtert die <b>Gruppen</b> (HAVING)</li></ol>                <p class="tip">Spickzettel SQL (Inf 9) liegt im Klassennotizbuch in OneNote – bei Teil B explizit als Nachschlagewerk erlauben.</p>
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Abschluss Teil 1 · AB im OneNote + Hub anlegen</h4>                <p><b>1. Klassennotizbuch zeigen:</b> Live vorzeigen, wo genau das Klassennotizbuch liegt (Teams → Klasse → Notizen/OneNote) – dort liegt das AB „Abfragen auf der Tabelle users“ und wird direkt in OneNote ausgefüllt.</p>                <p><b>2. Hub anlegen:</b> admin.instahub.org/hubs/create, bei „Dein Lehrer“ <b>Mathlet</b> eintragen – ich schalte frei. Danach ist jeder SuS <b>Admin</b> seines eigenen Hubs.</p>                <p><b>3. SQL-Fenster zeigen:</b> Werkzeuge / SQL – nur der erste Befehl wird ausgeführt, Semikolon nicht vergessen.</p>                <p><b>Hausaufgabe:</b> Teil B des AB – die Abfragen Nr. 1–15 + Bonus am eigenen Hub, mit Beobachtung zu jeder Aufgabe. Wir besprechen sie nächstes Mal live.</p>                <p class="tip">Teil A Nr. 5–14 wird erst in der nächsten Theoriestunde gefüllt (Teil 2 des Decks: SELECT &amp; Co. bis GROUP BY/HAVING). Spickzettel SQL liegt ebenfalls im Klassennotizbuch.</p>
             </aside></section>
 
     </div>
@@ -423,7 +265,7 @@
     <!-- Navigation -->
     <div class="navigation">
         <button id="prev" aria-label="Zurück"><i class="fas fa-chevron-left"></i></button>
-        <span class="slide-counter">1 / 9</span>
+        <span class="slide-counter">1 / 4</span>
         <button id="next" aria-label="Vor"><i class="fas fa-chevron-right"></i></button>
     </div>
 

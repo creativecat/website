@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL-Abfragen mit InstaHub – Wiederholung Teil 2</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === Helles Design mit mehr Kontrast (nur für diese Datei) === */
+        :root {
+            --bg-dark: #1b1e46;
+            --bg-darker: #12142f;
+            --bg-card: rgba(255,255,255,0.07);
+            --text-muted: #b9c1e6;
+            --border-color: rgba(255,255,255,0.22);
+        }
+        * { font-variant-ligatures: none; }
+        .slide p, .slide li, .column-item p, .feature-card p, .stat-label, .hint { color: #fff; }
+        .hint { font-size: 0.92rem; opacity: .92; }
+
+        /* === Sidebar === */
+        .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 232px; background: rgba(10,10,35,0.82); backdrop-filter: blur(14px); border-right: 1px solid var(--border-color); padding: 18px 0; z-index: 50; overflow-y: auto; }
+        .sidebar .brand { font-weight: 700; font-size: .95rem; color: #fff; padding: 4px 20px 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 10px; }
+        .sidebar .brand i { color: #7c6cf0; margin-right: 7px; }
+        .sidebar a { display: flex; align-items: center; gap: 9px; padding: 8px 20px; color: var(--text-muted); text-decoration: none; font-size: .82rem; transition: all .15s; border-left: 3px solid transparent; }
+        .sidebar a:hover { color: #fff; background: rgba(255,255,255,.05); }
+        .sidebar a.active { color: #fff; background: linear-gradient(90deg, rgba(124,108,240,.28), transparent); border-left-color: #7c6cf0; }
+        .sidebar a .n { display: inline-flex; width: 22px; height: 22px; border-radius: 7px; background: rgba(255,255,255,.09); align-items: center; justify-content: center; font-size: .68rem; font-weight: 600; }
+        .sidebar a.active .n { background: linear-gradient(135deg, #7c6cf0, #4f8cff); color: #fff; }
+        .presentation-container { margin-left: 232px; }
+
+        /* === Mac-Code-Fenster === */
+        .code-window { background: #0d0f24; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; box-shadow: 0 18px 45px rgba(0,0,0,.45); overflow: hidden; margin: 18px 0; text-align: left; }
+        .code-head { display: flex; align-items: center; gap: 8px; padding: 11px 16px; background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.1); }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+        .code-title { margin-left: 10px; color: var(--text-muted); font-size: .8rem; font-family: 'JetBrains Mono', monospace; }
+        .code-window pre { margin: 0; padding: 18px 22px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 1.0rem; line-height: 1.62; color: #e8ebff; }
+        .kw { color: #c792ea; font-weight: 600; } .fn { color: #82aaff; } .str { color: #c3e88d; } .num { color: #f78c6c; } .cm { color: #7a83b8; font-style: italic; }
+        .code-larger pre { font-size: 1.06rem; line-height: 1.66; }
+
+        /* === Ergebnis-Tabelle (Zebra + Gradient-Header) === */
+        .db-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .88rem; background: rgba(255,255,255,.04); border-radius: 12px; overflow: hidden; }
+        .db-table th { background: linear-gradient(135deg, #7c6cf0, #4f8cff); color: #fff; padding: 9px 14px; text-align: left; font-weight: 600; }
+        .db-table td { padding: 8px 14px; color: #eef; border-bottom: 1px solid rgba(255,255,255,.08); font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
+        .db-table tr:nth-child(even) td { background: rgba(255,255,255,.03); }
+
+        /* === Chips / Callouts === */
+        .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+        .chip { background: rgba(255,255,255,.08); border: 1px solid var(--border-color); border-radius: 999px; padding: 7px 16px; font-size: .84rem; color: #fff; }
+        .chip b { color: #ffd93d; }
+        .chip code { font-family: 'JetBrains Mono', monospace; color: #9ff3ff; }
+        .callout { background: linear-gradient(135deg, rgba(124,108,240,.22), rgba(79,140,255,.14)); border: 1px solid rgba(124,108,240,.5); border-radius: 14px; padding: 15px 20px; margin: 16px 0; color: #fff; font-size: .92rem; }
+        .callout i { color: #ffd93d; margin-right: 8px; }
+        .callout.ok { background: linear-gradient(135deg, rgba(40,200,64,.2), rgba(79,140,255,.12)); border-color: rgba(40,200,64,.55); }
+        .callout.ok i { color: #28c840; }
+
+        /* === Zwei-Spalten-Grid === */
+        .cols2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; align-items: start; margin-top: 10px; }
+        .cols2-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; margin-top: 10px; }
+
+        /* === Fragment-Technik === */
+        .frag { opacity: 0; transform: translateY(16px); transition: all .45s ease; pointer-events: none; }
+        .frag.on { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+        /* === UML-/Klassendiagramm nach Standardoptik (graue Kästen) === */
+        .uml-wrap { background: rgba(255,255,255,.06); border: 1px solid var(--border-color); border-radius: 16px; padding: 10px 12px; margin-top: 4px; }
+        .uml-box { fill: #d9dbe4; stroke: #3d4050; stroke-width: 2; }
+        .uml-head { font-weight: 800; fill: #16171d; }
+        .uml-attr { fill: #2a2b35; }
+        .uml-line { stroke: #eef1ff; stroke-width: 2.4; }
+        .uml-sep { stroke: #3d4050; stroke-width: 2; }
+        .uml-kz { font-weight: 800; fill: #ffffff; }
+        .uml-verb { font-style: italic; font-weight: 600; fill: #b9a6ff; }
+
+        /* === Badge 9. Klasse / NEU === */
+        .badge { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: .72rem; font-weight: 600; letter-spacing: .4px; margin-bottom: 10px; }
+        .badge-9 { background: rgba(124,108,240,.25); border: 1px solid rgba(124,108,240,.7); color: #dcd8ff; }
+        .badge-10 { background: rgba(255,217,61,.18); border: 1px solid #ffd93d; color: #ffd93d; }
+        .badge-mix { background: rgba(79,140,255,.2); border: 1px solid rgba(79,140,255,.75); color: #bcd4ff; }
+
+        /* === Kompakte Rollen-Karten === */
+        .role-mini { background: rgba(255,255,255,.07); border: 1px solid var(--border-color); border-radius: 14px; padding: 13px 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+        .role-mini .ic { display: inline-flex; width: 40px; height: 40px; min-width: 40px; border-radius: 50%; background: linear-gradient(135deg, #7c6cf0, #4f8cff); align-items: center; justify-content: center; font-size: .95rem; color: #fff; }
+        .role-mini h3 { font-size: 1.0rem; margin: 0 0 3px; }
+        .role-mini p { font-size: .82rem; margin: 0; color: #fff; }
+
+        .check-list { list-style: none; padding: 0; text-align: left; margin: 18px auto 0; max-width: 720px; }
+        .check-list li { padding: 9px 0; font-size: 1.02rem; color: #fff; }
+        .check-list li i { color: #28c840; margin-right: 12px; }
+
+        /* === Moderatoren-Notizen: mit Taste "N" ein-/ausblenden, nur für die aktive Folie === */
+        .mod-notes { display: none; }
+        body.show-notes .slide.active .mod-notes {
+            display: block; position: fixed; right: 20px; bottom: 74px; max-width: 400px;
+            background: rgba(10,10,35,.96); border: 2px solid #ffd93d; border-radius: 12px;
+            padding: 12px 18px; z-index: 200; text-align: left; color: #fff; font-size: .84rem;
+            box-shadow: 0 12px 34px rgba(0,0,0,.55); max-height: 62vh; overflow-y: auto;
+        }
+        .mod-notes h4 { margin: 0 0 6px; color: #ffd93d; font-size: .92rem; }
+        .mod-notes p { margin: 3px 0; color: #fff; font-size: .84rem; }
+        .mod-notes ol { margin: 4px 0 0; padding-left: 20px; }
+        .mod-notes li { margin: 4px 0; color: #fff; }
+        .mod-notes b { color: #9ff3ff; }
+        .mod-notes .tip { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.2); color: #ffd93d; font-size: .78rem; }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="brand"><i class="fas fa-database"></i>InstaHub &amp; SQL</div>
+        <a data-slide="0" class="active"><span class="n">1</span>Titel</a>
+        <a data-slide="1"><span class="n">2</span>HA: Abfragen</a>
+        <a data-slide="2"><span class="n">3</span>SELECT &amp; Co.</a>
+        <a data-slide="3"><span class="n">4</span>WHERE</a>
+        <a data-slide="4"><span class="n">5</span>Aggregatfunktionen</a>
+        <a data-slide="5"><span class="n">6</span>GROUP BY / HAVING</a>
+        <a data-slide="6"><span class="n">7</span>Abschluss</a>
+    </nav>
+
+    <div class="presentation-container">
+
+        <!-- FOLIE 1: Titel -->
+        <section class="slide active gradient-slide">
+            <div class="slide-content">
+                <h1 class="gradient-text animated">SQL-Abfragen mit InstaHub</h1>
+                <p class="subtitle animated">Wiederholung Teil 2 · SELECT, WHERE, Aggregatfunktionen, GROUP BY &amp; HAVING</p>
+                <p class="author animated">Matthias Glienke · Informatik 10</p>
+                <div class="date animated">Dezember 2026</div>
+                <div class="decorative-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Titel</h4>                <p>Ablauf Teil 2: <b>1.</b> Hausaufgabe besprechen – die Abfragen aus Teil B, live im SQL-Fenster zeigen (Folie 2). <b>2.</b> Theorie ab SELECT &amp; Co.: SuS füllen AB Teil A <b>Nr. 5–14</b> der Reihe nach mit. <b>3.</b> Abschluss: Musterlösung vergleichen. <b>Taste „M“</b> öffnet dieses Mod-Fenster.</p>                <p><b>Fachbegriffe heute (Teil A Nr. 5–14):</b> Datenbankmanagementsystem, Ergebnistabelle, Projektion, Selektion, absteigend (DESC), einmal (DISTINCT), Zeilen (LIMIT), Hochkommas, Aggregatfunktionen, Gruppe/HAVING.</p>                <p>Die Lückennummern laufen chronologisch mit: SELECT-Folie = Nr. 5–10, WHERE = 11–12, Aggregatfunktionen = 13, GROUP BY/HAVING = 14.</p>                <p class="tip">Spickzettel SQL liegt im Klassennotizbuch (OneNote) – bei allen Abfragen erlaubt.</p>
+            </aside></section>
+
+        <!-- FOLIE 2: HA-Besprechung – die Abfragen -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-house-flag"></i> Deine Hausaufgabe: die Abfragen auf users</h2>
+                <p class="hint animated" style="margin-top: -4px;">Wir besprechen alle <b>15 Abfragen + Bonus</b> live im SQL-Fenster deines Hubs. Im SQL-Fenster wird nur der <b>erste Befehl</b> ausgeführt, jede Anweisung endet mit Semikolon ;</p>
+                <div class="cols2-equal">
+                    <div>
+                        <table class="db-table animated">
+                            <tr><th>Nr.</th><th>Aufgabe</th><th>Dazu</th></tr>
+                            <tr><td>1</td><td>komplette Tabelle users</td><td>SELECT *</td></tr>
+                            <tr><td>2</td><td>username, city, country</td><td>Projektion</td></tr>
+                            <tr><td>3</td><td>alle aus Nürnberg</td><td>WHERE</td></tr>
+                            <tr><td>4</td><td>größer als 180 cm</td><td>WHERE</td></tr>
+                            <tr><td>5</td><td>Namen mit „a“ beginnen</td><td>LIKE 'a%'</td></tr>
+                            <tr><td>6</td><td>Berlin oder Leipzig</td><td>OR</td></tr>
+                            <tr><td>7</td><td>Deutschland UND &lt; 170 cm</td><td>AND</td></tr>
+                            <tr><td>8</td><td>sortiert nach username</td><td>ORDER BY</td></tr>
+                        </table>
+                    </div>
+                    <div>
+                        <table class="db-table animated">
+                            <tr><th>Nr.</th><th>Aufgabe</th><th>Dazu</th></tr>
+                            <tr><td>9</td><td>die 5 größten Nutzer</td><td>ORDER BY + LIMIT</td></tr>
+                            <tr><td>10</td><td>alle verschiedenen Städte</td><td>DISTINCT</td></tr>
+                            <tr><td>11</td><td>wie viele Nutzer es gibt</td><td>COUNT(*)</td></tr>
+                            <tr><td>12</td><td>kleinste &amp; größte Größe</td><td>MIN / MAX</td></tr>
+                            <tr><td>13</td><td>durchschnittliche Größe</td><td>AVG</td></tr>
+                            <tr><td>14</td><td>Nutzer pro Stadt</td><td>GROUP BY</td></tr>
+                            <tr><td>15</td><td>nur Städte mit &gt; 5 Nutzern</td><td>HAVING</td></tr>
+                            <tr><td>B</td><td>drei Funktionen kombinieren</td><td>Bonus</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="frag" data-g="1">
+                    <div class="chip-row">
+                        <div class="chip"><b>Typische Fehler:</b> Hochkommas bei Text vergessen, Semikolon vergessen, zwei Befehl auf einmal</div>
+                        <div class="chip">Beobachtung notieren: <b>Anzahl Zeilen</b> und was auffällt</div>
+                    </div>
+                </div>
+            </div>
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · HA-Besprechung · Teil B Nr. 1–15 + Bonus</h4>                <p><b>Ablauf:</b> SuS lesen Aufgaben vor, ich tippe die Abfrage <b>live</b> ins SQL-Fenster eines SuS-Hubs. Bei Fehlern erst die Klasse korrigieren lassen, dann auflösen. SuS tragen fehlende Abfragen in OneNote nach.</p>                <p>Nr. 1–10 = SELECT/WHERE/ORDER BY/DISTINCT/LIMIT, Nr. 11–13 = Aggregatfunktionen, Nr. 14–15 = GROUP BY/HAVING, Bonus = Kombination.</p>                <p>Fragen ans Publikum: „Warum liefert Nr. 6 auch Nutzer aus anderen Ländern?“ – „Was unterscheidet WHERE von HAVING bei Nr. 15?“</p>                <p class="tip">Anschluss: Ab Folie 3 wird genau diese Theorie nochmal systematisch durchgesprochen – SuS füllen dabei Teil A Nr. 5–14 mit.</p>
+            </aside></section>
+
+        <!-- FOLIE 3: SELECT & Co -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-magnifying-glass"></i> SELECT – Spalten auswählen, ordnen, begrenzen</h2>
+                <div class="cols2">
+                    <div class="code-window animated">
+                        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung in einem Blick</span></div>
+                        <pre><span class="cm">// Projektion: nur bestimmte Spalten zeigen</span>
+<span class="kw">SELECT</span> username, city <span class="kw">FROM</span> users
+
+<span class="cm">// Sortieren (Standard: ASC aufsteigend)</span>
+<span class="kw">SELECT</span> username, centimeters <span class="kw">FROM</span> users
+<span class="kw">ORDER BY</span> centimeters <span class="kw">DESC</span>
+
+<span class="cm">// Doppelte Werte nur einmal zeigen</span>
+<span class="kw">SELECT DISTINCT</span> city <span class="kw">FROM</span> users
+
+<span class="cm">// Nur die ersten Zeilen anzeigen</span>
+<span class="kw">SELECT</span> username <span class="kw">FROM</span> users <span class="kw">LIMIT</span> 5</pre>
+                    </div>
+                    <div>
+                        <table class="db-table animated">
+                            <tr><th>username</th><th>centimeters</th></tr>
+                            <tr><td>leon34</td><td>192</td></tr>
+                            <tr><td>maja217</td><td>181</td></tr>
+                            <tr><td>eliana157</td><td>176</td></tr>
+                        </table>
+                        <div class="frag" data-g="1">
+                            <div class="callout"><i class="fas fa-bolt"></i>Das Prinzip: <code>SELECT</code> wählt <b>Spalten</b> (Projektion), <code>FROM</code> nennt die <b>Tabelle</b>, <code>ORDER BY</code> sortiert <b>Zeilen</b>, <code>DISTINCT</code> entfernt <b>Duplikate</b>, <code>LIMIT</code> begrenzt die <b>Anzahl</b>.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · SELECT &amp; Co. · AB Nr. 5–10 (nacheinander!)</h4>                <p>SuS füllen weiter der Reihe nach aus: <b>Datenbankmanagementsystem</b>/DBMS – InstaHub ist eins! (Nr. 5), <b>Ergebnistabelle</b> (Nr. 6), <b>Projektion</b> = Spaltenauswahl (Nr. 7), DESC = <b>absteigend</b> (Nr. 8), DISTINCT = nur <b>einmal</b> (Nr. 9), LIMIT begrenzt die <b>Zeilen</b> (Nr. 10).</p>                <p>Demonstration live im Hub: gleiche Abfrage erst in der Suche der Weboberfläche, dann in SQL – zeigt die Stärke von SELECT.</p>                <p class="tip">Nicht vergessen: „SELECT * nimmt alle Spalten – trotzdem Projektion!", und ASC ist Standard.</p>
+            </aside></section>
+
+        <!-- FOLIE 4: WHERE -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-filter"></i> WHERE – Zeilen gezielt auswählen (Selektion)</h2>
+                <div class="code-window animated">
+                    <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung</span></div>
+                    <pre><span class="cm">// Vergleiche: =  !=  &lt;  &gt;  &lt;=  &gt;=</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> users <span class="kw">WHERE</span> gender = 'female'
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> users <span class="kw">WHERE</span> centimeters &gt; 180
+
+<span class="cm">// Suchmuster: LIKE mit % (beliebige Zeichen)</span>
+<span class="kw">SELECT</span> username <span class="kw">FROM</span> users <span class="kw">WHERE</span> username <span class="kw">LIKE</span> '%42%'
+
+<span class="cm">// Logische Operatoren: AND, OR, NOT</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> users
+<span class="kw">WHERE</span> city = 'Berlin' <span class="kw">AND</span> gender = 'male' <span class="kw">AND NOT</span> name <span class="kw">LIKE</span> 'F%'</pre>
+                </div>
+                <div class="frag" data-g="1">
+                    <div class="chip-row">
+                        <div class="chip"><b>WHERE</b> filtert <b>Zeilen</b> nach Bedingungen – nur wahre Zeilen kommen ins Ergebnis</div>
+                        <div class="chip">Text in <b>Hochkommas</b>, Zahlen ohne!</div>
+                    </div>
+                </div>
+                <div class="frag" data-g="2">
+                    <div class="callout"><i class="fas fa-triangle-exclamation"></i><b>Klammer-Falle:</b> <code>city = 'Berlin' AND gender = 'male' OR gender = 'female'</code> liefert <b>alle</b> Frauen! Klammern setzen: <code>city = 'Berlin' AND (gender = 'male' OR gender = 'female')</code></div>
+                </div>
+            </div>
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · WHERE · AB Nr. 11–12 (nacheinander!)</h4>                <p>SuS füllen aus: <b>Selektion</b> = Zeilenauswahl nach Bedingung (Nr. 11), Textwerte in <b>Hochkommas</b> (Nr. 12).</p>                <p>Fachbegriffe: <b>Bedingung</b>, <b>Vergleichsoperatoren</b> (=, !=, &lt;, &gt;, &lt;=, &gt;=), <b>logische Operatoren</b> (AND, OR, NOT), <b>Platzhalter</b> bei LIKE (% = beliebig viele Zeichen).</p>                <p class="tip">Klammer-Falle (Fragment 2) als Mini-Quiz: „Was liefert diese Abfrage?" – erst raten lassen, dann auflösen.</p>
+            </aside></section>
+
+        <!-- FOLIE 5: Aggregatfunktionen -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-calculator"></i> Aggregatfunktionen – viele Werte, eine Zahl</h2>
+                <div class="cols2-equal">
+                    <div>
+                        <table class="db-table animated">
+                            <tr><th>Funktion</th><th>Bedeutung</th></tr>
+                            <tr><td>COUNT(*)</td><td>Anzahl der Zeilen</td></tr>
+                            <tr><td>MIN(x)</td><td>kleinster Wert</td></tr>
+                            <tr><td>MAX(x)</td><td>größter Wert</td></tr>
+                            <tr><td>AVG(x)</td><td>Durchschnitt</td></tr>
+                            <tr><td>SUM(x)</td><td>Summe</td></tr>
+                        </table>
+                        <p class="hint animated">Mit <b>AS</b> bekommt die Ergebnisspalte einen sprechenden Namen.</p>
+                    </div>
+                    <div class="code-window animated">
+                        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung</span></div>
+                        <pre><span class="cm">// Wie viele Mitglieder gibt es?</span>
+<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahl
+<span class="kw">FROM</span> users
+
+<span class="cm">// Wie groß, wie alt, wie durchschnittlich?</span>
+<span class="kw">SELECT</span> <span class="fn">MIN</span>(centimeters), <span class="fn">MAX</span>(centimeters),
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(centimeters), 1) <span class="kw">AS</span> durchschnitt
+<span class="kw">FROM</span> users</pre>
+                    </div>
+                </div>
+            </div>
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Aggregatfunktionen · AB Nr. 13</h4>                <p>SuS füllen aus: <b>Aggregatfunktionen</b> fassen viele Werte zu einer Zahl zusammen (Nr. 13): COUNT zählt, MIN/MAX kleinster/größter Wert, AVG Durchschnitt, SUM Summe.</p>                <p>Fachbegriff: <b>Alias</b> mit AS – sprechender Name für die Ergebnisspalte.</p>                <p class="tip">Live zeigen: MIN/MAX/AVG von centimeters – die Körpergrößen sind realistisch verteilt wie in der Bevölkerung!</p>
+            </aside></section>
+
+        <!-- FOLIE 6: GROUP BY / HAVING -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated"><i class="fas fa-layer-group"></i> GROUP BY &amp; HAVING – gruppieren und filtern</h2>
+                <div class="code-window animated">
+                    <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">Sinn &amp; Anwendung</span></div>
+                    <pre><span class="cm">// Wie viele Mitglieder gibt es je Stadt?</span>
+<span class="kw">SELECT</span> city, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahlUser
+<span class="kw">FROM</span> users
+<span class="kw">GROUP BY</span> city
+
+<span class="cm">// … aber nur Städte mit mehr als zwei Mitgliedern</span>
+<span class="kw">SELECT</span> city, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahlUser
+<span class="kw">FROM</span> users
+<span class="kw">GROUP BY</span> city
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt; 2</pre>
+                </div>
+                <div class="frag" data-g="1">
+                    <div class="chip-row">
+                        <div class="chip"><b>GROUP BY</b> fasst Zeilen mit gleichem Wert zu Gruppen zusammen – die Aggregatfunktion rechnet dann je Gruppe</div>
+                        <div class="chip"><b>HAVING</b> filtert die <b>Ergebnisse</b> – WHERE kann keine Aggregatfunktion prüfen!</div>
+                    </div>
+                </div>
+            </div>
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · GROUP BY &amp; HAVING · AB Nr. 14 (zwei Lücken!)</h4>                <p>SuS füllen aus: GROUP BY fasst Zeilen mit gleichem Wert zu einer <b>Gruppe</b> zusammen, HAVING filtert diese <b>Gruppen</b> (Nr. 14, beide Lücken!).</p>                <p>Merksatz mitsprechen lassen: <b>WHERE filtert Zeilen (vor der Gruppierung), HAVING filtert Gruppen (nach der Gruppierung)</b> – WHERE darf keine Aggregatfunktion prüfen.</p>                <p class="tip">Wenn Zeit knapp: HAVING-Beispiel nur zeigen, nicht selbst rechnen lassen.</p>
+            </aside></section>
+
+        <!-- FOLIE 7: Abschluss -->
+        <section class="slide cta-slide">
+            <div class="slide-content">
+                <h2 class="gradient-text animated">Jetzt bist du dran!</h2>
+                <p class="animated">Teil A ist komplett, die 15 Abfragen laufen am eigenen Hub – jetzt erkläre jeden Fachbegriff sicher!</p>
+                <ul class="check-list animated">
+                    <li><i class="fas fa-check-circle"></i> <b>Projektion</b> (Spalten wählen) und <b>Selektion</b> (Zeilen filtern) sicher anwenden</li>
+                    <li><i class="fas fa-check-circle"></i> ORDER BY, DISTINCT und LIMIT gezielt einsetzen</li>
+                    <li><i class="fas fa-check-circle"></i> Aggregatfunktionen mit GROUP BY und HAVING auswerten</li>
+                </ul>
+                <div class="cta-buttons animated">
+                    <span class="cta-button primary"><i class="fas fa-right-to-bracket"></i> admin.instahub.org/hubs/create</span>
+                    <span class="cta-button secondary"><i class="fas fa-user-tie"></i> Dein Lehrer: Mathlet</span>
+                </div>
+                <div class="callout ok animated" style="max-width: 720px; margin: 18px auto 0; text-align: left;">
+                    <i class="fas fa-book-bookmark"></i><b>Nachschlagen ausdrücklich erlaubt!</b> Euer <b>Spickzettel SQL</b> aus der 9. Klasse liegt im <b>Klassennotizbuch</b> in OneNote – SELECT bis HAVING, LIKE, IS NULL und alle Aggregatfunktionen auf zwei Seiten. Haltet ihn beim Üben bereit!
+                </div>
+            </div>
+            <aside class="mod-notes">
+                <h4><i class="fas fa-user-tie"></i> Moderatoren-Notizen · Abschluss · AB Teil A – komplette Musterlösung (in Reihenfolge!)</h4>                <p>Vor Teil B zusammen vergleichen – die Nummern laufen wie in der Präsentation:</p>                <ol><li><b>Datensatz</b> (Zeile), <b>Attribut</b> (Spalte)</li><li><b>Primärschlüssel</b> (id)</li><li><b>Fremdschlüssel</b> (photos.user_id)</li><li><b>Klassendiagramm</b></li><li><b>Datenbankmanagementsystem</b> (DBMS)</li><li><b>Ergebnistabelle</b></li><li><b>Projektion</b></li><li><b>absteigend</b> (DESC)</li><li>nur <b>einmal</b> (DISTINCT)</li><li>die <b>Zeilen</b> (LIMIT)</li><li><b>Selektion</b></li><li><b>Hochkommas</b> (einfache Anführungszeichen)</li><li><b>Aggregatfunktionen</b></li><li><b>Gruppe</b>; filtert die <b>Gruppen</b> (HAVING)</li></ol>                <p class="tip">Spickzettel SQL (Inf 9) liegt im Klassennotizbuch in OneNote – bei Teil B explizit als Nachschlagewerk erlauben.</p>
+            </aside></section>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button id="prev" aria-label="Zurück"><i class="fas fa-chevron-left"></i></button>
+        <span class="slide-counter">1 / 7</span>
+        <button id="next" aria-label="Vor"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script src="../animation.js"></script>
+    <script>
+        /* ===== Sidebar: Sprung zu Zielfolie per synthetischem ArrowRight ===== */
+        (function () {
+            const links = document.querySelectorAll('#sidebar a[data-slide]');
+            const slides = document.querySelectorAll('.slide');
+            function goTo(target) {
+                let cur = [...slides].findIndex(s => s.classList.contains('active'));
+                if (target === cur) return;
+                const dir = target > cur ? 'ArrowRight' : 'ArrowLeft';
+                const steps = Math.abs(target - cur);
+                let i = 0;
+                const fire = () => {
+                    if (i++ >= steps) return;
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: dir, bubbles: true }));
+                    setTimeout(fire, 90);
+                };
+                fire();
+            }
+            links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.slide); }));
+
+            const sync = () => {
+                const cur = [...slides].findIndex(s => s.classList.contains('active'));
+                links.forEach(a => a.classList.toggle('active', +a.dataset.slide === cur));
+            };
+
+            /* ===== Fragment-Technik: Gruppen per Pfeiltaste einblenden ===== */
+            function fragGroups(slide) {
+                const frags = [...slide.querySelectorAll('.frag')];
+                const groups = new Map();
+                frags.forEach((f, i) => {
+                    const key = f.dataset.g || 'auto-' + i;
+                    if (!groups.has(key)) groups.set(key, []);
+                    groups.get(key).push(f);
+                });
+                return [...groups.values()];
+            }
+            function fragState() {
+                const slide = slides[[...slides].findIndex(s => s.classList.contains('active'))];
+                const groups = fragGroups(slide);
+                const next = groups.find(g => !g[0].classList.contains('on'));
+                return { groups, next };
+            }
+            function showNext() {
+                const { next } = fragState();
+                if (next) next.forEach(f => f.classList.add('on'));
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (!e.isTrusted) return; // synthetische Sidebar-Events ignorieren
+                if (['ArrowRight', 'ArrowLeft', ' ', 'Enter', 'Home', 'End'].includes(e.key) === false) return;
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                    const { next } = fragState();
+                    if (next) { showNext(); e.stopImmediatePropagation(); e.preventDefault(); }
+                }
+            }, true);
+
+            document.querySelector('.navigation').addEventListener('click', (e) => {
+                if (!(e.target.closest('#next'))) return;
+                const { next } = fragState();
+                if (next) { showNext(); e.stopPropagation(); }
+            }, true);
+
+            /* ===== Moderatoren-Notizen: Taste "N" blendet die Notizen der aktiven Folie ein/aus ===== */
+            document.addEventListener('keydown', (e) => {
+                if (!e.isTrusted) return;
+                if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('show-notes');
+            });
+
+            /* ===== Folienwechsel beobachten: Sidebar-Sync + Fragmente zurücksetzen ===== */
+            const mo = new MutationObserver(() => {
+                sync();
+                if (window.__postState) window.__postState();
+                slides.forEach(s => { if (!s.classList.contains('active')) s.querySelectorAll('.frag').forEach(f => f.classList.remove('on')); });
+            });
+            slides.forEach(s => mo.observe(s, { attributes: true, attributeFilter: ['class'] }));
+
+            /* ===== Moderatoren-Fenster (Taste "M"): separates Fenster mit Notizen + Steuerung ===== */
+            let modWin = null;
+            const MOD_HTML = '<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Moderator</title>'
+                + '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">'
+                + '<style>'
+                + 'body { margin: 0; background: #12142f; color: #eef; font-family: Poppins, sans-serif; display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; }'
+                + 'header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.15); }'
+                + '.badge { background: linear-gradient(135deg, #7c6cf0, #4f8cff); color: #fff; font-size: .68rem; font-weight: 700; letter-spacing: 1px; border-radius: 999px; padding: 3px 10px; margin-right: 10px; }'
+                + '#deck { font-size: .82rem; color: #b9c1e6; }'
+                + '#clock { font-family: JetBrains Mono, monospace; font-size: .85rem; color: #ffd93d; }'
+                + '.meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 16px 4px; }'
+                + '.count { font-weight: 700; font-size: 1.0rem; }'
+                + '.frags { font-size: .8rem; color: #9ff3ff; }'
+                + '.timer { font-size: .82rem; color: #ffd93d; font-family: JetBrains Mono, monospace; display: flex; gap: 6px; align-items: center; }'
+                + '.timer button { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); color: #eef; border-radius: 8px; padding: 2px 8px; font-size: .7rem; cursor: pointer; font-family: Poppins, sans-serif; }'
+                + '.title { padding: 2px 16px 10px; font-size: .95rem; color: #b9c1e6; border-bottom: 1px solid rgba(255,255,255,.1); }'
+                + '.controls { display: flex; gap: 10px; padding: 12px 16px; }'
+                + '.controls button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: #fff; font-size: .95rem; font-weight: 600; cursor: pointer; font-family: Poppins, sans-serif; }'
+                + '.controls button:hover { background: rgba(124,108,240,.3); }'
+                + '.notes { flex: 1; overflow-y: auto; margin: 0 16px 10px; padding: 12px 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15); border-left: 4px solid #ffd93d; border-radius: 12px; font-size: .86rem; line-height: 1.5; }'
+                + '.notes h4 { margin: 0 0 6px; color: #ffd93d; font-size: .92rem; }'
+                + '.notes p { margin: 4px 0; color: #fff; }'
+                + '.notes ol { margin: 4px 0 0; padding-left: 20px; }'
+                + '.notes li { margin: 4px 0; color: #fff; }'
+                + '.notes b { color: #9ff3ff; }'
+                + '.notes .tip { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.2); color: #ffd93d; font-size: .8rem; }'
+                + '.notes .none { color: #7a83b8; font-style: italic; }'
+                + '.listhead { padding: 0 16px 6px; font-size: .72rem; font-weight: 700; letter-spacing: 1px; color: #7a83b8; text-transform: uppercase; }'
+                + '.list { max-height: 200px; overflow-y: auto; margin: 0 16px 14px; display: flex; flex-direction: column; gap: 5px; }'
+                + '.list button { display: block; width: 100%; text-align: left; padding: 7px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: #cdd4f5; font-size: .8rem; cursor: pointer; font-family: Poppins, sans-serif; }'
+                + '.list button b { display: inline-block; min-width: 20px; color: #9ff3ff; }'
+                + '.list button.cur { background: linear-gradient(90deg, rgba(124,108,240,.35), transparent); border-color: #7c6cf0; color: #fff; }'
+                + '.hint { padding: 0 16px 12px; font-size: .72rem; color: #7a83b8; }'
+                + '.hint .mono { font-family: JetBrains Mono, monospace; color: #9ff3ff; }'
+                + '</style></head><body>'
+                + '<header><div><span class="badge">MODERATOR</span><span id="deck"></span></div><div id="clock"></div></header>'
+                + '<div class="meta"><span class="count" id="count"></span><span class="frags" id="frags"></span><span class="timer"><span id="timer">00:00</span><button id="tPause">Pause</button><button id="tReset">Reset</button><button id="fsMinus" title="Schrift kleiner">&minus;A</button><button id="fsPlus" title="Schrift gr&ouml;&szlig;er">A+</button></span></div>'
+                + '<div class="title" id="title"></div>'
+                + '<div class="controls"><button id="prev">&#9664; Zur&uuml;ck</button><button id="next">Vor &#9654;</button></div>'
+                + '<div class="notes" id="notes"></div>'
+                + '<div class="listhead">Folie w&auml;hlen</div>'
+                + '<div class="list" id="list"></div>'
+                + '<div class="hint">Steuerung: Pfeiltasten hier oder im Pr&auml;sentationsfenster &middot; Fenster einfach schlie&szlig;en zum Beenden &middot; Taste <span class="mono">M</span> im Hauptfenster &ouml;ffnet es wieder.</div>'
+                + '<script>'
+                + 'var $ = function (id) { return document.getElementById(id); };'
+                + 'function send(m) { if (window.opener) window.opener.postMessage(m, "*"); }'
+                + 'var elapsed = 0, tOn = true, tLast = Date.now();'
+                + 'function fmt(ms) { var s = Math.floor(ms / 1000); var m = Math.floor(s / 60); s = s % 60; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }'
+                + 'setInterval(function () {'
+                + '  if (tOn) { elapsed += Date.now() - tLast; tLast = Date.now(); $("timer").textContent = fmt(elapsed); } else { tLast = Date.now(); }'
+                + '  var d = new Date(); $("clock").textContent = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes() + ":" + (d.getSeconds() < 10 ? "0" : "") + d.getSeconds();'
+                + '}, 500);'
+                + '$("tPause").onclick = function () { tOn = !tOn; this.textContent = tOn ? "Pause" : "Weiter"; };'
+                + '$("tReset").onclick = function () { elapsed = 0; tLast = Date.now(); $("timer").textContent = "00:00"; };'
+                + 'var fs = 100;'
+                + 'try { fs = parseInt(localStorage.getItem("modFs"), 10) || 100; } catch (err) {}'
+                + 'function applyFs() { document.documentElement.style.fontSize = (fs / 100 * 16) + "px"; try { localStorage.setItem("modFs", String(fs)); } catch (err) {} }'
+                + '$("fsMinus").onclick = function () { fs = Math.max(60, fs - 10); applyFs(); };'
+                + '$("fsPlus").onclick = function () { fs = Math.min(200, fs + 10); applyFs(); };'
+                + 'applyFs();'
+                + '$("prev").onclick = function () { send({ cmd: "prev" }); };'
+                + '$("next").onclick = function () { send({ cmd: "next" }); };'
+                + 'document.addEventListener("keydown", function (e) {'
+                + '  if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); send({ cmd: "next" }); }'
+                + '  if (e.key === "ArrowLeft") { e.preventDefault(); send({ cmd: "prev" }); }'
+                + '});'
+                + 'function render(s) {'
+                + '  $("deck").textContent = s.deck;'
+                + '  $("count").textContent = "Folie " + (s.slide + 1) + " / " + s.total;'
+                + '  $("title").textContent = s.title;'
+                + '  var dots = "";'
+                + '  for (var i = 0; i < s.fragTotal; i++) dots += i < s.shown ? "\u25CF" : "\u25CB";'
+                + '  $("frags").textContent = s.fragTotal ? "Schritte " + s.shown + "/" + s.fragTotal + "  " + dots : "";'
+                + '  $("notes").innerHTML = s.notes || "<p class=\'none\'>Keine Moderatoren-Notizen auf dieser Folie.</p>";'
+                + '  var list = $("list"); list.innerHTML = "";'
+                + '  s.titles.forEach(function (t, i) {'
+                + '    var b = document.createElement("button");'
+                + '    if (i === s.slide) b.className = "cur";'
+                + '    b.innerHTML = "<b>" + (i + 1) + "</b>" + t;'
+                + '    b.onclick = function () { send({ cmd: "goto", slide: i }); };'
+                + '    list.appendChild(b);'
+                + '  });'
+                + '}'
+                + 'window.addEventListener("message", function (e) { if (e.data && e.data.state) render(e.data.state); });'
+                + 'send({ cmd: "hello" });'
+                + 'setInterval(function () { send({ cmd: "hello" }); }, 2000);'
+                + '<\/script></body></html>';
+            function modFire(key) { document.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true })); }
+            function modState() {
+                const cur = [...slides].findIndex(s => s.classList.contains('active'));
+                const groups = fragGroups(slides[cur]);
+                const notes = slides[cur].querySelector('.mod-notes');
+                const t = (el) => (el && el.textContent ? el.textContent.trim() : '');
+                return {
+                    deck: document.title,
+                    slide: cur,
+                    total: slides.length,
+                    title: t(slides[cur].querySelector('h1, h2')),
+                    notes: notes ? notes.innerHTML : '',
+                    shown: groups.filter(g => g[0].classList.contains('on')).length,
+                    fragTotal: groups.length,
+                    titles: [...slides].map((s, i) => t(s.querySelector('h1, h2')) || ('Folie ' + (i + 1)))
+                };
+            }
+            function postState() { if (modWin && !modWin.closed) { try { modWin.postMessage({ state: modState() }, '*'); } catch (e) {} } }
+            window.__postState = postState;
+            function openMod() {
+                if (modWin && !modWin.closed) { modWin.focus(); postState(); return; }
+                const blob = new Blob([MOD_HTML], { type: 'text/html' });
+                modWin = window.open(URL.createObjectURL(blob), 'moderatorView', 'width=560,height=900');
+                if (!modWin) { alert('Das Moderatoren-Fenster wurde vom Browser blockiert. Bitte Pop-ups für diese Seite erlauben und erneut M drücken.'); return; }
+                setTimeout(postState, 700);
+            }
+            window.addEventListener('message', (e) => {
+                const d = e.data || {};
+                if (!d.cmd) return;
+                if (!modWin || modWin.closed) modWin = e.source; // Wiederverbindung, z. B. nach Reload der Präsentation
+                if (e.source !== modWin) return;
+                if (d.cmd === 'next') { const { next } = fragState(); if (next) showNext(); else modFire('ArrowRight'); }
+                if (d.cmd === 'prev') modFire('ArrowLeft');
+                if (d.cmd === 'goto') goTo(+d.slide);
+                if (d.cmd === 'hello') postState();
+                setTimeout(postState, 200);
+            });
+            document.addEventListener('keydown', (e) => {
+                if (!e.isTrusted) return;
+                if (e.key === 'm' || e.key === 'M') { e.preventDefault(); openMod(); }
+            });
+
+            sync();
+        })();
+    </script>
+</body>
+</html>
